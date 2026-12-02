@@ -85,45 +85,12 @@ textarea.ed{min-height:120px}
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div><div id="giaBarra"></div></nav>
-<form id="giaEmailForm" hidden><input id="giaEmail" type="email" required placeholder="tu@correo.com (Yahoo, Outlook, etc.)" aria-label="Correo para ingresar"><button type="submit">Enviarme enlace de ingreso</button></form>
-<div id="giaAviso" hidden></div>
+<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div></nav>
 <meta name="robots" content="noindex">
-<header style="display:grid;gap:6px"><h1>Panel de revisión</h1><p class="lead">Sólo para dohmenger@gmail.com. Revisá, corregí y aprobá o descartá cada investigación antes de que aparezca en el libro.</p></header>
-<div id="estado" class="muted">Verificando sesión…</div>
-<div id="lista" style="display:grid;gap:14px"></div>
+<header style="display:grid;gap:6px"><h1>Panel de revisión</h1><p class="lead">El panel de germaniai.com ahora está dentro del panel de dohmenger.com: ahí aprobás el Libro, corregís las fallas y decidís la automejora.</p></header>
+<p><a class="btn ok" style="display:inline-block;text-decoration:none" href="https://dohmenger.com/admin/germaniai-web.html">Abrir el panel</a></p>
 <footer class="meta" style="border-top:1px solid var(--line);padding-top:14px">GermanIAI · DohmenGer · <a href="privacidad.html" style="color:var(--azul)">Privacidad</a> · Información general: no reemplaza la consulta médica ni legal. Emergencias en Argentina: 911 / 107.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="auth.js"></script>
-<script>
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const md=t=>{try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}};
-const SB=()=>window.GIAauth&&GIAauth.sb;
-async function cargar(){
- const s=await GIAauth.sesion(); const est=document.getElementById('estado');
- if(!s){est.textContent='Ingresá con el botón «Ingresar con Google» usando dohmenger@gmail.com.';return;}
- if((s.user.email||'').toLowerCase()!==GIA.ADMIN){est.textContent='Esta sección es sólo para el administrador.';return;}
- const {data,error}=await SB().from('investigaciones').select('*').eq('estado','pendiente').order('creada_at',{ascending:false}).limit(100);
- if(error){est.textContent='Error: '+error.message;return;}
- est.textContent=data.length+' investigaciones pendientes de revisión';
- document.getElementById('lista').innerHTML=data.map(p=>'<div class="card2" data-id="'+p.id+'"><div class="muted">'+esc(p.ia)+' · '+esc(p.familia||'')+' · '+new Date(p.creada_at).toLocaleString('es-AR',{timeZone:'America/Argentina/Mendoza'})+' · '+(p.fuentes||[]).length+' fuentes</div>'+
- '<label class="muted">Tema</label><input class="ed tema" value="'+esc(p.tema||'')+'">'+
- '<label class="muted">Pregunta</label><textarea class="ed q">'+esc(p.pregunta)+'</textarea>'+
- '<label class="muted">Respuesta</label><textarea class="ed a" style="min-height:260px">'+esc(p.respuesta)+'</textarea>'+
- '<details><summary class="muted">Fuentes</summary><ol class="fu">'+(p.fuentes||[]).map(f=>'<li><a href="'+esc(f.url)+'" target="_blank" rel="noopener">'+esc(f.titulo)+'</a></li>').join('')+'</ol></details>'+
- '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ok" data-a="aprobar">Aprobar y publicar</button><button class="btn no" data-a="descartar">Descartar</button></div><div class="muted res"></div></div>').join('');
-}
-document.getElementById('lista').addEventListener('click',async e=>{
- const b=e.target.closest('button[data-a]');if(!b)return;const it=b.closest('[data-id]'),res=it.querySelector('.res');
- if(b.dataset.a==='descartar'&&b.textContent!=='Confirmar descarte'){b.textContent='Confirmar descarte';return;}
- b.disabled=true;res.textContent='Procesando…';
- const r=await fetch(GIA.API+'/panel/revisar',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await GIAauth.token()},body:JSON.stringify({id:it.dataset.id,accion:b.dataset.a,pregunta:it.querySelector('.q').value,respuesta:it.querySelector('.a').value,tema:it.querySelector('.tema').value})});
- const j=await r.json().catch(()=>({}));
- it.innerHTML=r.ok&&j.ok?(b.dataset.a==='aprobar'?'<div>Publicada. <a href="libro.html" style="color:var(--azul)">Ver en el libro</a></div>':'<div class="muted">Descartada.</div>'):'<div class="muted">No se pudo: '+esc(j.error||'error')+'</div>';
-});
-document.addEventListener('DOMContentLoaded',()=>setTimeout(cargar,300));
-</script>
+
 </body>
 </html>

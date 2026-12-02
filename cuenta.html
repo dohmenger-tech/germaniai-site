@@ -85,44 +85,11 @@ textarea.ed{min-height:120px}
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div><div id="giaBarra"></div></nav>
-<form id="giaEmailForm" hidden><input id="giaEmail" type="email" required placeholder="tu@correo.com (Yahoo, Outlook, etc.)" aria-label="Correo para ingresar"><button type="submit">Enviarme enlace de ingreso</button></form>
-<div id="giaAviso" hidden></div>
-<header style="display:grid;gap:6px"><h1>Mi cuenta</h1><p class="lead">Tus consultas y tus datos son privados: sólo vos (y el administrador, para su custodia) pueden verlos.</p></header>
-<div id="estado" class="muted">Verificando sesión…</div>
-<section class="card2" id="perfil" hidden><h2 style="margin:0">Mis datos (opcionales)</h2>
-<label class="muted" for="pNom">Nombre</label><input class="ed" id="pNom">
-<label class="muted" for="pPais">País</label><input class="ed" id="pPais">
-<label class="muted" for="pProv">Provincia / estado</label><input class="ed" id="pProv">
-<label class="muted" for="pOcu">Ocupación</label><input class="ed" id="pOcu">
-<label style="display:flex;gap:8px;font-size:14px"><input type="checkbox" id="pAcepto"> Leí y acepto la <a href="privacidad.html" style="color:var(--azul)">política de privacidad</a>.</label>
-<button class="btn ok" id="pGuardar" style="justify-self:start">Guardar</button><span class="muted" id="pRes"></span></section>
-<section class="card2" id="mias" hidden><h2 style="margin:0">Mis consultas</h2><div id="lista"></div></section>
-<section class="card2" id="borrar" hidden><h2 style="margin:0">Borrar mis datos</h2><p class="muted">Borra tu perfil y todas tus consultas privadas y pendientes. Las ya publicadas en el libro quedan anónimas.</p><button class="btn no" id="bBorrar" style="justify-self:start">Borrar mis datos</button><span class="muted" id="bRes"></span></section>
+<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div></nav>
+<header style="display:grid;gap:6px"><h1>Mi cuenta</h1><p class="lead">germaniai.com ya no usa cuentas: se pregunta sin registrarse y no se guarda tu nombre, tu correo ni tu IP. Lo que publicás en el Libro es solo lo que autorizás en cada pregunta, sin tus datos.</p></header>
+<p><a href="privacidad.html" style="color:var(--azul)">Ver la política de privacidad</a> · <a href="./" style="color:var(--azul)">Volver a preguntar</a></p>
 <footer class="meta" style="border-top:1px solid var(--line);padding-top:14px">GermanIAI · DohmenGer · <a href="privacidad.html" style="color:var(--azul)">Privacidad</a> · Información general: no reemplaza la consulta médica ni legal. Emergencias en Argentina: 911 / 107.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="auth.js"></script>
-<script>
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const md=t=>{try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}};
-const SB=()=>window.GIAauth&&GIAauth.sb;
-async function cargar(){
- const s=await GIAauth.sesion(),est=document.getElementById('estado');
- if(!s){est.textContent='Ingresá con Google, Microsoft/Hotmail u otro correo desde la barra de arriba.';return;}
- est.textContent='Sesión: '+s.user.email;['perfil','mias','borrar'].forEach(i=>document.getElementById(i).hidden=false);
- const uid=s.user.id;
- const {data:p}=await SB().from('perfiles').select('*').eq('id',uid).maybeSingle();
- if(p){pNom.value=p.nombre||'';pPais.value=p.pais||'';pProv.value=p.provincia||'';pOcu.value=p.ocupacion||'';pAcepto.checked=!!p.acepta_terminos_at;}
- const {data:L}=await SB().from('investigaciones').select('id,ia,pregunta,estado,creada_at').eq('usuario_id',uid).order('creada_at',{ascending:false}).limit(200);
- document.getElementById('lista').innerHTML=(L||[]).length?'<table class="tabla"><tr><th>Fecha</th><th>IA</th><th>Pregunta</th><th>Estado</th></tr>'+L.map(r=>'<tr><td>'+new Date(r.creada_at).toLocaleDateString('es-AR')+'</td><td>'+esc(r.ia)+'</td><td>'+esc(r.pregunta.slice(0,120))+'</td><td>'+esc(r.estado)+'</td></tr>').join('')+'</table>':'<span class="muted">Todavía no hiciste consultas con tu cuenta.</span>';
- pGuardar.onclick=async()=>{const {error}=await SB().from('perfiles').upsert({id:uid,nombre:pNom.value,pais:pPais.value,provincia:pProv.value,ocupacion:pOcu.value,acepta_terminos_at:pAcepto.checked?new Date().toISOString():null});pRes.textContent=error?'Error: '+error.message:'Guardado.';};
- bBorrar.onclick=async()=>{if(bBorrar.textContent!=='Confirmar: borrar todo'){bBorrar.textContent='Confirmar: borrar todo';return;}
-  await SB().from('investigaciones').delete().eq('usuario_id',uid).in('estado',['privada','pendiente','descartada']);
-  await SB().from('perfiles').delete().eq('id',uid); bRes.textContent='Tus datos fueron borrados.';};
-}
-document.addEventListener('DOMContentLoaded',()=>setTimeout(cargar,300));
-</script>
+
 </body>
 </html>

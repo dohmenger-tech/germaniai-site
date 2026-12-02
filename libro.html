@@ -85,9 +85,7 @@ textarea.ed{min-height:120px}
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div><div id="giaBarra"></div></nav>
-<form id="giaEmailForm" hidden><input id="giaEmail" type="email" required placeholder="tu@correo.com (Yahoo, Outlook, etc.)" aria-label="Correo para ingresar"><button type="submit">Enviarme enlace de ingreso</button></form>
-<div id="giaAviso" hidden></div>
+<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div></nav>
 <header style="display:grid;gap:6px"><h1>El libro de <b>GermanIAI</b></h1>
 <p class="lead">Todo lo que la familia GermanIAI investigó y fue revisado y aprobado, ordenado en capítulos por familia y tema, con la bibliografía de cada respuesta.</p></header>
 <input id="q" class="ed" type="search" placeholder="Buscar en el libro" aria-label="Buscar en el libro">
@@ -95,15 +93,12 @@ textarea.ed{min-height:120px}
 <div id="libro" style="display:grid;gap:22px"></div>
 <footer class="meta" style="border-top:1px solid var(--line);padding-top:14px">GermanIAI · DohmenGer · <a href="privacidad.html" style="color:var(--azul)">Privacidad</a> · Información general: no reemplaza la consulta médica ni legal. Emergencias en Argentina: 911 / 107.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="auth.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=t=>{try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}};
-const SB=()=>window.GIAauth&&GIAauth.sb;
+const API='https://dohmenger.com/api/germaniai-web';
 let R=[];
 function pintar(){
  const q=document.getElementById('q').value.toLowerCase();
@@ -113,7 +108,7 @@ function pintar(){
  document.getElementById('toc').innerHTML=fams.length?'<strong>Índice</strong><ol>'+fams.map((f,i)=>'<li><a href="#cap'+i+'">'+esc(f)+'</a> <span class="muted">('+Object.values(caps[f]).flat().length+')</span><ul>'+Object.keys(caps[f]).sort().map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></li>').join('')+'</ol>':'<span class="muted">Todavía no hay investigaciones aprobadas.</span>';
  document.getElementById('libro').innerHTML=fams.map((f,i)=>'<section class="cap" id="cap'+i+'"><h2>Capítulo '+(i+1)+'. '+esc(f)+'</h2>'+Object.keys(caps[f]).sort().map(t=>'<h3>'+esc(t)+'</h3>'+caps[f][t].map(r=>'<article class="card2"><div class="muted">'+esc(r.ia)+' · '+new Date(r.creada_at).toLocaleDateString('es-AR')+'</div><h4 style="margin:0">'+esc(r.pregunta)+'</h4><div>'+md(r.respuesta)+'</div>'+((r.fuentes||[]).length?'<div class="fu"><strong>Bibliografía</strong><ol>'+r.fuentes.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.titulo)+'</a></li>').join('')+'</ol></div>':'')+'</article>').join('')).join('')+'</section>').join('');
 }
-(async()=>{await GIAauth.ready; try{const r=await fetch(GIA.API+'/libro',{cache:'no-store'});const j=await r.json();R=j.investigaciones||[];}catch(e){R=[];} pintar(); })();
+(async()=>{let p=1,total=0;try{do{const r=await fetch(API+'/libro?pagina='+p);const j=await r.json();R=R.concat((j.items||[]).map(x=>Object.assign(x,{creada_at:x.fecha})));total=j.total||0;p++;}while(R.length<total&&p<=60);R.sort((a,b)=>String(a.creada_at).localeCompare(String(b.creada_at)));pintar();}catch(e){document.getElementById('toc').innerHTML='<span class="muted">El libro no se pudo cargar ahora. Probá de nuevo en un rato.</span>';}})();
 document.getElementById('q').addEventListener('input',pintar);
 </script>
 </body>

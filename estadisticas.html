@@ -85,31 +85,27 @@ textarea.ed{min-height:120px}
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div><div id="giaBarra"></div></nav>
-<form id="giaEmailForm" hidden><input id="giaEmail" type="email" required placeholder="tu@correo.com (Yahoo, Outlook, etc.)" aria-label="Correo para ingresar"><button type="submit">Enviarme enlace de ingreso</button></form>
-<div id="giaAviso" hidden></div>
+<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div></nav>
 <header style="display:grid;gap:6px"><h1>Estadísticas</h1><p class="lead">Qué se pregunta en GermanIAI. Son cifras agregadas: no muestran quién preguntó ni el contenido de las consultas privadas.</p></header>
-<div class="card2"><div id="tot" style="font-size:28px;font-weight:700;color:var(--azul)">–</div><div class="muted">consultas en total</div></div>
-<section class="card2"><h2 style="margin:0">Por familia</h2><div id="fam"></div></section>
-<section class="card2"><h2 style="margin:0">Temas más consultados</h2><div id="tem"></div></section>
-<section class="card2"><h2 style="margin:0">IA que más respondieron</h2><div id="ia"></div></section>
-<section class="card2"><h2 style="margin:0">Últimos 30 días</h2><div id="dias"></div></section>
+<div class="card2"><div id="tot" style="font-size:28px;font-weight:700;color:var(--azul)">–</div><div class="muted">investigaciones en los últimos 30 días</div></div>
+<section class="card2"><h2 style="margin:0">El Libro, por familia</h2><div id="fam"></div></section>
+<section class="card2"><h2 style="margin:0">Temas del Libro</h2><div id="tem"></div></section>
+<section class="card2"><h2 style="margin:0">IA con más respuestas en el Libro</h2><div id="ia"></div></section>
+<section class="card2"><h2 style="margin:0">Uso y opiniones</h2><div id="dias"></div></section>
 <footer class="meta" style="border-top:1px solid var(--line);padding-top:14px">GermanIAI · DohmenGer · <a href="privacidad.html" style="color:var(--azul)">Privacidad</a> · Información general: no reemplaza la consulta médica ni legal. Emergencias en Argentina: 911 / 107.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="auth.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const md=t=>{try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}};
-const SB=()=>window.GIAauth&&GIAauth.sb;
+const API='https://dohmenger.com/api/germaniai-web';
 function barras(el,obj,max=12){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max);const m=Math.max(1,...e.map(x=>x[1]));document.getElementById(el).innerHTML=e.length?'<table class="tabla">'+e.map(([k,v])=>'<tr><td style="width:40%">'+esc(k)+'</td><td><div class="bar" style="width:'+(v/m*100)+'%"></div></td><td style="width:3em;text-align:right;font-variant-numeric:tabular-nums">'+v+'</td></tr>').join('')+'</table>':'<span class="muted">Sin datos todavía.</span>';}
-(async()=>{await GIAauth.ready;let D=[];try{const r=await fetch(GIA.API+'/estadisticas',{cache:'no-store'});const j=await r.json();D=j.filas||[];}catch(e){D=[];}
- const s=(k)=>D.reduce((a,r)=>{const x=r[k]||'Sin clasificar';a[x]=(a[x]||0)+r.cantidad;return a;},{});
- document.getElementById('tot').textContent=D.reduce((a,r)=>a+r.cantidad,0);
- barras('fam',s('familia'));barras('tem',s('tema'),15);barras('ia',s('ia'),15);
- const hoy=Date.now(),d={};D.filter(r=>hoy-new Date(r.dia)<30*864e5).forEach(r=>{d[r.dia]=(d[r.dia]||0)+r.cantidad;});
- const e=Object.entries(d).sort();const m=Math.max(1,...e.map(x=>x[1]));document.getElementById('dias').innerHTML=e.length?'<table class="tabla">'+e.map(([k,v])=>'<tr><td style="width:30%">'+k+'</td><td><div class="bar" style="width:'+(v/m*100)+'%;background:var(--verde)"></div></td><td style="width:3em;text-align:right">'+v+'</td></tr>').join('')+'</table>':'<span class="muted">Sin datos todavía.</span>';})();
+(async()=>{let e={};try{e=await (await fetch(API+'/estadisticas')).json();}catch(x){}
+ const inv=e.investigaciones||{},l=e.libro||{},o=e.opiniones||{},d=e.desdeElLibro||{};
+ document.getElementById('tot').textContent=inv.mes!=null?inv.mes:'–';
+ barras('fam',l.porFamilia||{});barras('tem',l.porTema||{},15);barras('ia',l.porIA||{},15);
+ const filas=[['Investigaciones hoy',inv.hoy],['Investigaciones en 7 días',inv.semana],['Respondidas desde el Libro (30 días)',d.mes],['Respuestas en el Libro',l.aprobadas],['«Me sirvió» (30 días)',o.meSirvio],['«No me sirvió» (30 días)',o.noMeSirvio],['Reglas aprendidas vigentes',e.reglasAprendidas?'versión '+e.reglasAprendidas.version:'todavía ninguna']];
+ document.getElementById('dias').innerHTML='<table class="tabla">'+filas.map(([k,v])=>'<tr><td>'+esc(k)+'</td><td style="text-align:right;font-variant-numeric:tabular-nums">'+esc(v==null?'–':v)+'</td></tr>').join('')+'</table>';
+})();
 </script>
 </body>
 </html>

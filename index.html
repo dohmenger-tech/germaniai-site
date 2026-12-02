@@ -76,9 +76,7 @@ h2{font-family:Fredoka,Nunito,sans-serif;font-weight:500;font-size:22px;margin:6
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div><div id="giaBarra"></div></nav>
-<form id="giaEmailForm" hidden><input id="giaEmail" type="email" required placeholder="tu@correo.com (Yahoo, Outlook, etc.)" aria-label="Correo para ingresar"><button type="submit">Enviarme enlace de ingreso</button></form>
-<div id="giaAviso" hidden></div>
+<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div></nav>
 
 <header style="display:grid;gap:8px">
 <div class="meta">Emisión 2026-09-25 · <span id="tot"></span> IA en 9 familias</div>
@@ -97,9 +95,9 @@ h2{font-family:Fredoka,Nunito,sans-serif;font-weight:500;font-size:22px;margin:6
 <select id="iaSel"><option value="">GermanIAI (elige sola la especialista adecuada)</option></select></div>
 <div><label for="pq">Tu pregunta</label>
 <textarea id="pq" placeholder="Ej.: ¿Qué dice la Ley 26.657 sobre la internación involuntaria?"></textarea></div>
-<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--ink)"><input type="checkbox" id="pubChk" style="margin-top:4px"> Autorizo que esta investigación, después de ser revisada por el equipo de DohmenGer, se publique en el <a href="libro.html" style="color:var(--azul)">libro público</a>. No escribas nombres, teléfonos, DNI ni datos de salud de personas concretas.</label>
+<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--ink)"><input type="checkbox" id="pubChk" style="margin-top:4px"> Autorizo que esta investigación, después de ser revisada por el Dr. Dohmen, se publique sin mis datos en el <a href="libro.html" style="color:var(--azul)">libro público</a>. No escribas nombres, teléfonos, DNI ni datos de salud de personas concretas.</label>
 <button class="go" id="goBtn" type="button">Preguntar</button>
-<p class="hint">Cada respuesta se investiga en el momento en fuentes oficiales y científicas actuales, y lista las fuentes consultadas. Podés seguir repreguntando: la IA recuerda la conversación. Información general: no reemplaza la consulta médica ni legal.</p>
+<p class="hint" id="cupo">Cada pregunta se investiga en el momento en fuentes oficiales y científicas, con las fuentes a la vista. Si ya fue respondida y revisada por el Dr. Dohmen, sale del Libro en el acto. Podés repreguntar: la IA recuerda la conversación. Información general: no reemplaza la consulta médica ni legal.</p>
 <div class="row"><button class="copy" id="nuevaBtn" type="button">Nueva conversación</button></div>
 <div class="resp" id="resp" hidden></div>
 </section>
@@ -112,9 +110,6 @@ h2{font-family:Fredoka,Nunito,sans-serif;font-weight:500;font-size:22px;margin:6
 <div class="grid" id="grid"></div>
 <footer class="meta" style="border-top:1px solid var(--line);padding-top:14px">GermanIAI · un proyecto de DohmenGer Psiquiatría · Dr. Germán Dohmen Lampasona · <a href="https://www.dohmenger.com" style="color:var(--azul)">dohmenger.com</a><br>Las IA de este catálogo son herramientas de trabajo profesional. No reemplazan la consulta médica ni el asesoramiento legal. Ante una emergencia en Argentina llamá al 911 o al 107.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="auth.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
 <script>
@@ -137,29 +132,66 @@ navigator.clipboard?.writeText(t).then(()=>{b.textContent='Copiado';setTimeout((
 document.getElementById('q').addEventListener('input',render);render();
 const sel=document.getElementById('iaSel');
 D.forEach(m=>{const o=document.createElement('option');o.value=m.n;o.textContent=m.nombre+' — '+m.palabra;sel.appendChild(o);});
+const API='https://dohmenger.com/api/germaniai-web';
+const ID=(()=>{const nuevo=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'id-'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);try{let v=localStorage.getItem('gia-id');if(!v||!/^[a-z0-9-]{8,64}$/i.test(v)){v=nuevo();localStorage.setItem('gia-id',v);}return v;}catch(e){return nuevo();}})();
 const REG='Reglas: respondé en español rioplatense (voseo), con profundidad de especialista; citá fuentes primarias con número, fecha y organismo; marcá cada afirmación relevante como DATO, INFERENCIA, ESTIMACIÓN u OPINIÓN; si algo pudo cambiar, verificá en fuente actual; aclará al final que es información general y no reemplaza la consulta médica ni el asesoramiento legal personalizado. Si aparece riesgo para la vida, indicá llamar al 911 o al 107 (Argentina) o a la emergencia local.';
-function prompt(m,q){
+function textoClaude(m,q){
  if(!m) return 'Actuá como GermanIAI (germaniai.com), la IA rectora de DohmenGer Psiquiatría (Dr. Germán Dohmen Lampasona). Identificá la materia de la pregunta, elegí la especialista más adecuada de la familia GermanIAI (p. ej. DepresIA, ConstitucIA, TorAI, ConsumIA, ArgentinIA) y nombrala al comienzo. '+REG+'\n\nPregunta: '+q;
  return 'Actuá como '+m.nombre+', IA especializada de la familia GermanIAI (germaniai.com, DohmenGer Psiquiatría). Alcance: '+m.alcance+' Fuentes de referencia: '+m.fuentes+(m.especial?' Regla especial: '+m.especial:'')+' '+REG+'\n\nPregunta: '+q;}
-const API=(window.GIA&&GIA.API||'https://dohmenger.com/api/germaniai-com')+'/chat';
+function claudeLink(m,q){return 'https://claude.ai/new?q='+encodeURIComponent(textoClaude(m,q));}
 let hist=[];
-function md(t){try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}}
-function claudeLink(m,q){return 'https://claude.ai/new?q='+encodeURIComponent(prompt(m,q));}
+function md(t){try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(String(t)).replace(/\n/g,'<br>');}}
+const ORIGEN={web:'investigado ahora',libro:'del Libro, revisado por el Dr. Dohmen',crisis:'primero, tu seguridad',limite:'límite de hoy',bloqueada:'necesita una consulta'};
+const FRASES=['buscando en fuentes oficiales','leyendo las páginas','contrastando las fuentes','armando la respuesta con citas'];
+const pausa=ms=>new Promise(r=>setTimeout(r,ms));
+async function esperar(id,a){
+ const t0=Date.now();let n=0;
+ while(Date.now()-t0<150000){
+  await pausa(2500);
+  a.textContent='Investigando: '+FRASES[n++%FRASES.length]+'… ('+Math.round((Date.now()-t0)/1000)+' s)';
+  let r,j;
+  try{r=await fetch(API+'/trabajo/'+encodeURIComponent(id));j=await r.json();}catch(e){continue;}
+  if(j.estado==='lista')return Object.assign({trabajo:id},j);
+  if(j.estado==='error'||r.status===404)throw new Error(j.error||'La investigación se interrumpió. Probá de nuevo.');
+ }
+ throw new Error('La investigación tardó demasiado. Probá de nuevo con una pregunta más concreta.');
+}
+function pintar(t,j){
+ const a=t.querySelector('.a');a.className='a';
+ let h=md(j.respuesta||'');
+ if(j.enlaces&&j.enlaces.length)h+='<div class="row">'+j.enlaces.map(e=>'<a class="askbtn" style="text-decoration:none" href="'+esc(String(e.url))+'" target="_blank" rel="noopener">'+esc(String(e.texto))+'</a>').join('')+'</div>';
+ if(j.fuentes&&j.fuentes.length)h+='<div class="fu"><div class="who">Fuentes consultadas'+(j.busquedas?' · '+j.busquedas+' búsquedas':'')+'</div><ol>'+j.fuentes.map(x=>'<li><a href="'+esc(String(x.url))+'" target="_blank" rel="noopener">'+esc(String(x.titulo))+'</a></li>').join('')+'</ol></div>';
+ if(j.pendiente)h+='<p class="hint">Quedó para revisión. Si el Dr. la aprueba, va a estar en el <a href="libro.html" style="color:var(--azul)">Libro</a>.</p>';
+ if(j.origen==='web'&&j.quedan!=null)h+='<p class="hint">Te quedan '+j.quedan+' investigaciones gratis hoy.</p>';
+ if(j.origen==='web'||j.origen==='libro')h+='<div class="row op"><button class="copy" data-v="si" type="button">👍 Me sirvió</button><button class="copy" data-v="no" type="button">👎 No me sirvió</button></div>';
+ a.innerHTML=h;
+ a.querySelectorAll('a[href^="http"]').forEach(x=>{x.target='_blank';x.rel='noopener';});
+ t.querySelector('.who').textContent=(j.ia||'GermanIAI')+(ORIGEN[j.origen]?' · '+ORIGEN[j.origen]:'');
+ const op=a.querySelector('.op');
+ if(op)op.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-v]');if(!b)return;
+  const c=b.dataset.v==='no'?(window.prompt('¿Qué faltó o qué estuvo mal? (opcional, sin datos personales)')||''):'';
+  op.innerHTML='<span class="hint">Gracias. '+(b.dataset.v==='no'?'Queda para que el Dr. la revise y GermanIAI aprenda de esto.':'Anotado.')+'</span>';
+  fetch(API+'/opinion',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({trabajo:j.trabajo||null,libroId:j.libroId||null,voto:b.dataset.v,comentario:c.slice(0,400)})}).catch(()=>{});
+ });
+}
 async function preguntar(){
  const ta=document.getElementById('pq'),q=ta.value.trim(); if(!q){ta.focus();return;}
  const m=cur(), box=document.getElementById('resp'), go=document.getElementById('goBtn');
  box.hidden=false; const t=document.createElement('div'); t.className='turno';
- t.innerHTML='<div class="q">'+esc(q)+'</div><div class="who">'+esc(m?m.nombre:'GermanIAI')+'</div><div class="a pensando">Investigando en fuentes oficiales y científicas… (puede tardar hasta un minuto)</div>';
- box.appendChild(t); t.scrollIntoView({behavior:'smooth',block:'start'}); go.disabled=true; go.textContent='Respondiendo…';
+ t.innerHTML='<div class="q">'+esc(q)+'</div><div class="who">'+esc(m?m.nombre:'GermanIAI')+'</div><div class="a pensando">Preguntando…</div>';
+ box.appendChild(t); t.scrollIntoView({behavior:'smooth',block:'start'}); go.disabled=true; go.textContent='Investigando…';
  const a=t.querySelector('.a');
  try{
-  const tk=window.GIAauth?await GIAauth.token():null; const hd={'Content-Type':'application/json'}; if(tk)hd.Authorization='Bearer '+tk;
-  const r=await fetch(API,{method:'POST',headers:hd,body:JSON.stringify({ia:m?m.n:null,pregunta:q,historial:hist,publicar:document.getElementById('pubChk').checked})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.respuesta) throw new Error(j.error||'La IA no está disponible en este momento.');
-  a.className='a'; let f=''; if(j.fuentes&&j.fuentes.length){f='<div class="fu"><div class="who">Fuentes consultadas'+(j.busquedas?' · '+j.busquedas+' búsquedas':'')+'</div><ol>'+j.fuentes.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.titulo)+'</a></li>').join('')+'</ol></div>';} a.innerHTML=md(j.respuesta)+f+(j.pendiente?'<p class="hint">Quedó pendiente de revisión. Si se aprueba, aparecerá en el <a href="libro.html" style="color:var(--azul)">libro público</a>.</p>':''); hist.push({q,a:j.respuesta}); ta.value='';
+  const r=await fetch(API+'/preguntar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ia:m?m.n:null,pregunta:q,historial:hist,idCliente:ID,publicar:document.getElementById('pubChk').checked})});
+  let j=await r.json().catch(()=>({}));
+  if(r.status===202&&j.trabajo){a.textContent='Investigando…';j=await esperar(j.trabajo,a);}
+  else if(!r.ok)throw new Error(j.error||'La IA no está disponible en este momento.');
+  pintar(t,j);
+  if(j.firma&&j.respuesta){hist.push({q,a:j.respuesta,f:j.firma});hist=hist.slice(-3);}
+  ta.value='';
  }catch(e){
-  a.className='a err'; a.innerHTML=esc(e.message==='Failed to fetch'?'La IA se está despertando o no está disponible. Probá de nuevo en 30 segundos.':e.message)+' <a href="'+claudeLink(m,q)+'" target="_blank" rel="noopener" style="color:var(--azul)">Preguntar en Claude</a>';
+  a.className='a err'; a.innerHTML=esc(e instanceof TypeError?'No hay conexión con el servidor. Probá de nuevo en unos segundos.':String(e.message))+' <a href="'+claudeLink(m,q)+'" target="_blank" rel="noopener" style="color:var(--azul)">Preguntar en Claude</a>';
  }finally{go.disabled=false; go.textContent='Preguntar';}
 }
 const cur=()=>D.find(x=>String(x.n)===sel.value);
@@ -168,7 +200,7 @@ document.getElementById('pq').addEventListener('keydown',e=>{if(e.key==='Enter'&
 sel.addEventListener('change',()=>{hist=[];});
 document.getElementById('nuevaBtn').onclick=()=>{hist=[];const b=document.getElementById('resp');b.innerHTML='';b.hidden=true;document.getElementById('pq').focus();};
 document.getElementById('grid').addEventListener('click',e=>{const b=e.target.closest('.askbtn');if(!b)return;sel.value=b.dataset.a;const p=document.getElementById('preguntar');p.scrollIntoView({behavior:'smooth'});document.getElementById('pq').focus();});
-
+fetch(API+'/estado?id='+encodeURIComponent(ID)).then(r=>r.json()).then(e=>{const c=document.getElementById('cupo');if(!c)return;let x=c.textContent;if(e.investiga&&e.quedan!=null)x+=' Hoy te quedan '+e.quedan+' investigaciones gratis.';if(e.libro)x+=' El Libro ya tiene '+e.libro+' respuestas revisadas.';c.textContent=x;}).catch(()=>{});
 </script>
 
 </body>

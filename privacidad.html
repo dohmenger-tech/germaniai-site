@@ -85,30 +85,19 @@ textarea.ed{min-height:120px}
 </head>
 <body>
 <div class="wrap">
-<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div><div id="giaBarra"></div></nav>
-<form id="giaEmailForm" hidden><input id="giaEmail" type="email" required placeholder="tu@correo.com (Yahoo, Outlook, etc.)" aria-label="Correo para ingresar"><button type="submit">Enviarme enlace de ingreso</button></form>
-<div id="giaAviso" hidden></div>
+<nav class="nav" aria-label="Principal"><div style="display:flex;gap:14px;flex-wrap:wrap"><a href="./">GermanIAI</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></div></nav>
 <article class="card2" style="line-height:1.65">
 <h1 style="margin:0">Política de privacidad</h1>
-<p class="muted">Borrador · versión 2026-09-26 · pendiente de revisión legal antes del lanzamiento público.</p>
+<p class="muted">Borrador · versión 2026-12-02 · pendiente de revisión legal antes del lanzamiento público.</p>
 <h2>Responsable</h2><p>Germán Dohmen Lampasona (DohmenGer), Mendoza, Argentina. Contacto: dohmenger@gmail.com.</p>
-<h2>Qué datos guardamos</h2><p>Hoy el chat se usa sin cuenta. Tu pregunta se envía para responderla y no se guarda, salvo que autorices publicarla: en ese caso se guardan la pregunta, la respuesta y las fuentes, después de quitar correos, documentos y teléfonos, hasta que el equipo de DohmenGer la revise. Para frenar abusos se lleva un conteo de uso por dirección IP durante una hora, sin guardarla.</p><p>Cuando se habilite el ingreso con cuenta, se guardarán además:</p><ul><li>Tu correo y el proveedor con el que ingresás (Google, Microsoft u otro correo).</li><li>Los datos de perfil que decidas cargar (todos opcionales).</li><li>Tus preguntas, las respuestas y las fuentes consultadas.</li></ul>
-<h2>Para qué</h2><p>Para responderte, guardar tu historial y, sólo si lo autorizás en cada consulta y tras revisión humana, publicar la investigación en el libro público sin datos que te identifiquen. Las estadísticas son agregadas y anónimas.</p>
+<h2>Qué datos guardamos</h2><ul><li>No hace falta registrarse: no guardamos tu nombre, tu correo ni tu dirección IP.</li><li>Para el límite diario de preguntas gratuitas se usan contadores con un resumen cifrado (no reversible) del identificador de tu navegador y de tu IP.</li><li>Tu pregunta y la respuesta se guardan solo si tildás que autorizás publicarla, y se les quitan correos y teléfonos.</li><li>Si marcás «No me sirvió», se guardan la pregunta, la respuesta y tu comentario, sin datos tuyos, para que el Dr. los revise; se borran a los 90 días.</li></ul>
+<h2>Para qué</h2><p>Para responderte y, solo si lo autorizás en cada consulta y tras revisión humana, publicar la investigación en el Libro público sin datos que te identifiquen. Las respuestas con «No me sirvió» sirven para que GermanIAI mejore, siempre con aprobación del Dr. Las estadísticas son agregadas y anónimas.</p>
 <h2>Datos de salud</h2><p>Son datos sensibles (Ley 25.326, art. 7). No es necesario que cargues datos de salud propios ni de terceros; si lo hacés, se tratan con consentimiento expreso y no se publican. GermanIAI no es una historia clínica ni reemplaza la consulta profesional.</p>
-<h2>Tus derechos</h2><p>Podés acceder, rectificar y suprimir tus datos desde <a href="cuenta.html" style="color:var(--azul)">Mi cuenta</a> o escribiendo a dohmenger@gmail.com. La Agencia de Acceso a la Información Pública (AAIP), órgano de control de la Ley 25.326, atiende denuncias y reclamos por incumplimiento.</p>
-<h2>Dónde se guardan</h2><p>El chat funciona en el servidor de dohmenger.com (Render). Lo que autorizás a publicar se guarda en su base de datos (Supabase), en una tabla aparte, sin relación con turnos ni pacientes, a la que el navegador no accede. Las respuestas se generan con la API de Anthropic, que procesa la pregunta para responderla.</p>
+<h2>Tus derechos</h2><p>Podés pedir acceder, rectificar o suprimir lo que se haya guardado escribiendo a dohmenger@gmail.com. La Agencia de Acceso a la Información Pública (AAIP), órgano de control de la Ley 25.326, atiende denuncias y reclamos por incumplimiento.</p>
+<h2>Dónde se guardan</h2><p>En el servidor y el depósito privado de DohmenGer (los mismos de dohmenger.com, en Render y Supabase), sin acceso público. Las respuestas se generan con la API de Anthropic (Claude), que procesa la pregunta y busca en internet para responderla.</p>
 <h2>Registro</h2><p>Base de datos en trámite de inscripción ante el Registro Nacional de Bases de Datos (AAIP).</p>
 </article>
 <footer class="meta" style="border-top:1px solid var(--line);padding-top:14px">GermanIAI · DohmenGer · <a href="privacidad.html" style="color:var(--azul)">Privacidad</a> · Información general: no reemplaza la consulta médica ni legal. Emergencias en Argentina: 911 / 107.</footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.js"></script>
-<script src="auth.js"></script>
-<script>
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const md=t=>{try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}};
-const SB=()=>window.GIAauth&&GIAauth.sb;
-
-</script>
 </body>
 </html>
