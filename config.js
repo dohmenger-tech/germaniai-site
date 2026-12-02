@@ -2,6 +2,7 @@
 window.GIA = {
   SUPABASE_URL: '',   // la entrega el servidor en /config
   SUPABASE_ANON: '',
-  API: 'https://api.germaniai.com',
+  // El chat corre en el servidor de dohmenger.com (mismo Render y mismo Supabase), desde el 02/12/2026.
+  API: 'https://dohmenger.com/api/germaniai-com',
   ADMIN: 'dohmenger@gmail.com'
 };

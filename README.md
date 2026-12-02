@@ -1,28 +1,20 @@
 # germaniai.com
 
-Sitio de GermanIAI: catálogo público de la familia de IA, chat privado con usuario y contraseña, biblioteca privada del titular y archivo público de investigaciones revisadas.
+Sitio de GermanIAI: catálogo público de la familia de IA, chat con búsqueda web y fuentes, y libro público de investigaciones revisadas.
 
-## Cómo está armado
+## Cómo está armado (desde el 02/12/2026)
 
 | Parte | Dónde vive | Qué hace |
 |---|---|---|
-| `index.html`, `archivo.html`, `biblioteca.html` | GitHub Pages → germaniai.com | Páginas estáticas. El catálogo y el archivo son públicos; el chat y la biblioteca piden sesión. |
-| `api/` | Render → api.germaniai.com (servicio `germaniai-api`, definido en `render.yaml`) | Ingreso, chat con la API de Anthropic y búsqueda web, biblioteca, panel `/admin`. |
-| `dohmenger-tech/germaniai-pendientes` | GitHub (privado) | `biblioteca/` (documentos del titular), `usuarios/` (hashes de contraseña), `pendientes/` (investigaciones a revisar). |
+| Las páginas (`index.html`, `libro.html`, `estadisticas.html`…) | GitHub Pages → germaniai.com | Páginas fijas. |
+| El servidor del chat | El mismo servicio de Render que dohmenger.com (`dohmenger-psiquiatria`), en `https://dohmenger.com/api/germaniai-com` | Chat con la API de Anthropic y búsqueda web, libro, estadísticas, aprobación por email. Código: `germaniai-com.js` del repositorio `Claude-para-VS-Code---DGBC---DOHMENGER`. |
+| La base de datos | El Supabase de dohmenger.com, tabla `germaniai_investigaciones` | Solo lo que la persona autoriza a publicar, anonimizado, hasta que el titular lo aprueba. |
 
-## Acceso
+No hay un segundo servicio de Render ni otra cuenta: el titular decidió usar el mismo Render, el mismo Supabase y la misma clave de Claude que dohmenger.com. La URL del servidor está en `config.js`.
 
-- **Titular**: usuario `dohmenger` y la contraseña cargada en Render como `ADMIN_CLAVE`. Ve la biblioteca, sube documentos desde `biblioteca.html` (la versión anterior de un documento no se pisa: queda en `biblioteca/versiones/`) y puede aplicar su Directiva (`biblioteca/GermanIAI.md`) a las respuestas; en ese modo el sello usa el reloj del servidor.
-- **Otros usuarios**: se dan de alta en `https://api.germaniai.com/admin`. Entran al chat con su propio usuario, con límite por hora, y nunca reciben la Directiva ni ven la biblioteca.
-- Las sesiones duran 30 días y se cierran solas si cambia la contraseña.
+## Qué falta
 
-## Variables en Render
-
-| Variable | Obligatoria | Uso |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | sí | Chat |
-| `ADMIN_CLAVE` | sí | Contraseña del titular y del panel |
-| `GITHUB_TOKEN` | no | Biblioteca, usuarios adicionales y archivo (token con permiso de contenido sobre los dos repositorios) |
-| `SESION_SECRETO` | la genera Render | Firma de las sesiones |
+- **Ingreso con cuenta, biblioteca privada y panel** (`cuenta.html`, `biblioteca.html`, `panel.html`): siguen apagados. Usaban un Supabase propio que nunca se configuró. Si se hacen sobre el Supabase de dohmenger.com, las cuentas quedarían junto a las de los pacientes, así que antes hay que decidirlo (finalidad declarada ante la AAIP).
+- Mientras tanto, las investigaciones se aprueban o se descartan desde el email que le llega al titular.
 
 Ninguna clave va en el código ni en este repositorio, que es público.
