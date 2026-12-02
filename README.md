@@ -26,6 +26,8 @@ Cada «No me sirvió» y cada respuesta bloqueada queda como falla. Cada 7 días
 
 ## Archivos que ya no se usan
 
-`api/`, `render.yaml`, `supabase/`, `auth.js`, `config.js`, `biblioteca.html` y `archivo.html` son de la primera versión (servicio `germaniai-api` en Render y base «germaniai» en Supabase), que nunca se puso en marcha. Quedan como historia; se pueden borrar cuando el Titular lo decida.
+`supabase/`, `auth.js`, `config.js`, `biblioteca.html` y `archivo.html` son de la primera versión (servicio `germaniai-api` en Render y base «germaniai» en Supabase), que nunca se puso en marcha. Quedan como historia; se pueden borrar cuando el Titular lo decida. `api/` y `render.yaml` ya se borraron el 02/12/2026, con el pedido #1.
+
+**El chat v203** (`https://dohmenger.com/api/germaniai-com`, pedido #1) sigue instalado en el servidor de dohmenger.com, pero desde el pedido #2 la página usa el motor v204. `config.js` todavía apunta a v203; la página nueva no lo carga.
 
 Ninguna clave va en el código ni en este repositorio, que es público.
