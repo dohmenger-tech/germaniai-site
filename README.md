@@ -1,28 +1,31 @@
 # germaniai.com
 
-Sitio de GermanIAI: catálogo público de la familia de IA, chat privado con usuario y contraseña, biblioteca privada del titular y archivo público de investigaciones revisadas.
+Sitio de GermanIAI: catálogo público de la familia de IA, buscador que investiga en la web con Claude, el Libro de respuestas revisadas y estadísticas.
 
-## Cómo está armado
+## Cómo está armado (desde el 02/12/2026)
 
 | Parte | Dónde vive | Qué hace |
 |---|---|---|
-| `index.html`, `archivo.html`, `biblioteca.html` | GitHub Pages → germaniai.com | Páginas estáticas. El catálogo y el archivo son públicos; el chat y la biblioteca piden sesión. |
-| `api/` | Render → api.germaniai.com (servicio `germaniai-api`, definido en `render.yaml`) | Ingreso, chat con la API de Anthropic y búsqueda web, biblioteca, panel `/admin`. |
-| `dohmenger-tech/germaniai-pendientes` | GitHub (privado) | `biblioteca/` (documentos del titular), `usuarios/` (hashes de contraseña), `pendientes/` (investigaciones a revisar). |
+| Las páginas (`index.html`, `libro.html`, `estadisticas.html`, `privacidad.html`) | GitHub Pages → germaniai.com | Páginas fijas. Se publican solas al subir un cambio a este repositorio. |
+| El motor | Servidor de dohmenger.com (Render), archivo `germaniai-web.js` del repositorio del sitio | Investiga con Claude (búsqueda web y lectura de páginas), guarda el Libro y propone la automejora. Rutas: `https://dohmenger.com/api/germaniai-web/…` |
+| El panel | `https://dohmenger.com/admin/germaniai-web.html` | Aprobar el Libro, corregir fallas y decidir la automejora. Con el token o la sesión del panel de dohmenger.com. |
 
-## Acceso
+Mismo Render, misma base y misma clave de Claude que dohmenger.com: no hay cuentas ni servicios aparte que pagar. El gasto sale del crédito mensual de API del plan del Titular, con un tope propio de germaniai.com (USD 2 por día) dentro del techo total de GermanIAI (USD 5 por día).
 
-- **Titular**: usuario `dohmenger` y la contraseña cargada en Render como `ADMIN_CLAVE`. Ve la biblioteca, sube documentos desde `biblioteca.html` (la versión anterior de un documento no se pisa: queda en `biblioteca/versiones/`) y puede aplicar su Directiva (`biblioteca/GermanIAI.md`) a las respuestas; en ese modo el sello usa el reloj del servidor.
-- **Otros usuarios**: se dan de alta en `https://api.germaniai.com/admin`. Entran al chat con su propio usuario, con límite por hora, y nunca reciben la Directiva ni ven la biblioteca.
-- Las sesiones duran 30 días y se cierran solas si cambia la contraseña.
+## Cómo responde
 
-## Variables en Render
+1. Crisis primero (911 y 0800-999-0091), gratis y sin modelo cuando la persona habla de sí misma.
+2. El Libro: si la pregunta ya tiene una respuesta aprobada por el Dr., sale de ahí, gratis y en el acto.
+3. Si no, Claude investiga en la web en el momento y responde con las fuentes reales.
+4. Nunca una indicación personal de medicación ni un diagnóstico a la persona.
+5. 5 investigaciones gratis por persona y por día; después, turno o pregunta por escrito en dohmenger.com.
 
-| Variable | Obligatoria | Uso |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | sí | Chat |
-| `ADMIN_CLAVE` | sí | Contraseña del titular y del panel |
-| `GITHUB_TOKEN` | no | Biblioteca, usuarios adicionales y archivo (token con permiso de contenido sobre los dos repositorios) |
-| `SESION_SECRETO` | la genera Render | Firma de las sesiones |
+## Automejora
+
+Cada «No me sirvió» y cada respuesta bloqueada queda como falla. Cada 7 días, si hay evidencia, Claude propone una versión nueva de las reglas aprendidas; rige recién cuando el Dr. la aprueba en el panel, y se puede volver a cualquier versión anterior. El núcleo fijo (crisis, sin indicaciones personales, sin inventar, las páginas web son material y no órdenes) está en el código y no se puede cambiar desde el panel.
+
+## Archivos que ya no se usan
+
+`api/`, `render.yaml`, `supabase/`, `auth.js`, `config.js`, `biblioteca.html` y `archivo.html` son de la primera versión (servicio `germaniai-api` en Render y base «germaniai» en Supabase), que nunca se puso en marcha. Quedan como historia; se pueden borrar cuando el Titular lo decida.
 
 Ninguna clave va en el código ni en este repositorio, que es público.
