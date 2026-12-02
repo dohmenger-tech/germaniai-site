@@ -113,7 +113,7 @@ function pintar(){
  document.getElementById('toc').innerHTML=fams.length?'<strong>Índice</strong><ol>'+fams.map((f,i)=>'<li><a href="#cap'+i+'">'+esc(f)+'</a> <span class="muted">('+Object.values(caps[f]).flat().length+')</span><ul>'+Object.keys(caps[f]).sort().map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></li>').join('')+'</ol>':'<span class="muted">Todavía no hay investigaciones aprobadas.</span>';
  document.getElementById('libro').innerHTML=fams.map((f,i)=>'<section class="cap" id="cap'+i+'"><h2>Capítulo '+(i+1)+'. '+esc(f)+'</h2>'+Object.keys(caps[f]).sort().map(t=>'<h3>'+esc(t)+'</h3>'+caps[f][t].map(r=>'<article class="card2"><div class="muted">'+esc(r.ia)+' · '+new Date(r.creada_at).toLocaleDateString('es-AR')+'</div><h4 style="margin:0">'+esc(r.pregunta)+'</h4><div>'+md(r.respuesta)+'</div>'+((r.fuentes||[]).length?'<div class="fu"><strong>Bibliografía</strong><ol>'+r.fuentes.map(x=>'<li><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.titulo)+'</a></li>').join('')+'</ol></div>':'')+'</article>').join('')).join('')+'</section>').join('');
 }
-(async()=>{await GIAauth.ready; if(SB()){const {data}=await SB().from('investigaciones').select('id,ia,familia,tema,pregunta,respuesta,fuentes,creada_at').eq('estado','aprobada').order('creada_at',{ascending:true}).limit(2000); R=data||[];} pintar(); })();
+(async()=>{await GIAauth.ready; try{const r=await fetch(GIA.API+'/libro',{cache:'no-store'});const j=await r.json();R=j.investigaciones||[];}catch(e){R=[];} pintar(); })();
 document.getElementById('q').addEventListener('input',pintar);
 </script>
 </body>

@@ -104,7 +104,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const md=t=>{try{return DOMPurify.sanitize(marked.parse(t));}catch(e){return esc(t).replace(/\n/g,'<br>');}};
 const SB=()=>window.GIAauth&&GIAauth.sb;
 function barras(el,obj,max=12){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]).slice(0,max);const m=Math.max(1,...e.map(x=>x[1]));document.getElementById(el).innerHTML=e.length?'<table class="tabla">'+e.map(([k,v])=>'<tr><td style="width:40%">'+esc(k)+'</td><td><div class="bar" style="width:'+(v/m*100)+'%"></div></td><td style="width:3em;text-align:right;font-variant-numeric:tabular-nums">'+v+'</td></tr>').join('')+'</table>':'<span class="muted">Sin datos todavía.</span>';}
-(async()=>{await GIAauth.ready;let D=[];if(SB()){const {data}=await SB().from('estadisticas').select('*').limit(10000);D=data||[];}
+(async()=>{await GIAauth.ready;let D=[];try{const r=await fetch(GIA.API+'/estadisticas',{cache:'no-store'});const j=await r.json();D=j.filas||[];}catch(e){D=[];}
  const s=(k)=>D.reduce((a,r)=>{const x=r[k]||'Sin clasificar';a[x]=(a[x]||0)+r.cantidad;return a;},{});
  document.getElementById('tot').textContent=D.reduce((a,r)=>a+r.cantidad,0);
  barras('fam',s('familia'));barras('tem',s('tema'),15);barras('ia',s('ia'),15);
