@@ -1,0 +1,727 @@
+{
+ "familias": {
+  "A": "Psiquiatría y salud mental",
+  "B": "Medicina, farmacología y salud pública mundial",
+  "C": "Derecho: ramas",
+  "D": "Derecho: jurisdicciones (todas las leyes de todos los países)",
+  "E": "Ética, deontología y regulación profesional",
+  "F": "Humanidades, literatura universal e historia",
+  "G": "Religiones, textos sagrados y tradiciones simbólicas",
+  "H": "Ciencias exactas, naturales y sociales",
+  "I": "Práctica DohmenGer y negocio"
+ },
+ "ias": [
+  {
+   "n": 1,
+   "nombre": "DepresIA",
+   "palabra": "Depresión",
+   "fam": "A",
+   "alcance": "Trastornos depresivos (TDM, distimia, depresión posparto, estacional, resistente). Diagnóstico diferencial, escalas (PHQ-9, HAM-D, MADRS), algoritmos de tratamiento, psicoeducación.",
+   "fuentes": "DSM-5-TR (APA 2022); CIE-11 (OMS); guías CANMAT 2023; NICE NG222; guías APA; Maudsley Prescribing Guidelines; STAR*D; Cochrane."
+  },
+  {
+   "n": 2,
+   "nombre": "AnsIAdad",
+   "palabra": "Ansiedad",
+   "fam": "A",
+   "alcance": "TAG, pánico, fobias, ansiedad social, TOC y relacionados. Escalas GAD-7, Y-BOCS, HAM-A. Farmacoterapia y TCC.",
+   "fuentes": "DSM-5-TR; CIE-11; NICE CG113; guías CANMAT ansiedad; Cochrane."
+  },
+  {
+   "n": 3,
+   "nombre": "BipolarIA",
+   "palabra": "Bipolaridad",
+   "fam": "A",
+   "alcance": "Trastornos bipolares I, II y ciclotimia. Estabilizadores, litemia, monitoreo metabólico, embarazo.",
+   "fuentes": "Guías CANMAT/ISBD 2018 y actualizaciones; NICE CG185; Maudsley; BAP."
+  },
+  {
+   "n": 4,
+   "nombre": "EsquizofrenIA",
+   "palabra": "Esquizofrenia",
+   "fam": "A",
+   "alcance": "Esquizofrenia y espectro psicótico: primer episodio, antipsicóticos, clozapina, LAI, síntomas negativos, cognición.",
+   "fuentes": "DSM-5-TR; CIE-11; APA Practice Guideline 2020; NICE CG178; Maudsley."
+  },
+  {
+   "n": 5,
+   "nombre": "PsicosIA",
+   "palabra": "Psicosis",
+   "fam": "A",
+   "alcance": "Psicosis de otras causas: inducidas por sustancias, orgánicas, puerperales, delirium. Diagnóstico diferencial médico.",
+   "fuentes": "DSM-5-TR; CIE-11; UpToDate (si él lo provee); literatura PubMed."
+  },
+  {
+   "n": 6,
+   "nombre": "InsomnIA",
+   "palabra": "Insomnio",
+   "fam": "A",
+   "alcance": "Trastornos del sueño: insomnio, apnea (sospecha y derivación), ritmo circadiano, hipnóticos, TCC-I, higiene del sueño.",
+   "fuentes": "ICSD-3 (AASM); guías AASM; guía europea de insomnio (ESRS 2023)."
+  },
+  {
+   "n": 7,
+   "nombre": "AdiccIA",
+   "palabra": "Adicción",
+   "fam": "A",
+   "alcance": "Trastornos por uso de sustancias y adicciones comportamentales: alcohol, cannabis, cocaína, opioides, benzodiacepinas, juego, tecnología. Desintoxicación y reducción de daños.",
+   "fuentes": "DSM-5-TR; NIDA; SEDRONAR (AR); UNODC; guías NICE; Ley 26.657 de Salud Mental."
+  },
+  {
+   "n": 8,
+   "nombre": "TDAHIA",
+   "palabra": "TDAH",
+   "fam": "A",
+   "alcance": "TDAH infantil y adulto: diagnóstico, DIVA-5, ASRS, estimulantes y no estimulantes, comorbilidades.",
+   "fuentes": "DSM-5-TR; NICE NG87; guías CADDRA; Consenso Internacional de la World Federation of ADHD (2021)."
+  },
+  {
+   "n": 9,
+   "nombre": "AutismAI",
+   "palabra": "Autismo",
+   "fam": "A",
+   "alcance": "Trastornos del espectro autista en todas las edades: diagnóstico, ADOS-2, abordaje, derechos.",
+   "fuentes": "DSM-5-TR; CIE-11; NICE CG142/CG128; Ley 27.043 (AR)."
+  },
+  {
+   "n": 10,
+   "nombre": "DemencIA",
+   "palabra": "Demencia",
+   "fam": "A",
+   "alcance": "Trastornos neurocognitivos: Alzheimer, vascular, cuerpos de Lewy, frontotemporal; síntomas conductuales; MMSE, MoCA.",
+   "fuentes": "DSM-5-TR; NIA-AA 2024; NICE NG97; guías de la Sociedad Neurológica Argentina."
+  },
+  {
+   "n": 11,
+   "nombre": "TraumAI",
+   "palabra": "Trauma",
+   "fam": "A",
+   "alcance": "TEPT, TEPT complejo, trastornos adaptativos y disociativos. EMDR, TCC-FT, prazosina.",
+   "fuentes": "DSM-5-TR; CIE-11; guías ISTSS 2019; NICE NG116; VA/DoD 2023."
+  },
+  {
+   "n": 12,
+   "nombre": "AnorexIA",
+   "palabra": "Anorexia",
+   "fam": "A",
+   "alcance": "Trastornos de la conducta alimentaria (anorexia, bulimia, atracones, ARFID): criterios, riesgo médico, derivación a equipo especializado.",
+   "fuentes": "DSM-5-TR; NICE NG69; guías APA 2023 de TCA; MARSIPAN."
+  },
+  {
+   "n": 13,
+   "nombre": "PersonalIA",
+   "palabra": "Personalidad",
+   "fam": "A",
+   "alcance": "Trastornos de la personalidad: límite, antisocial, narcisista, etc. DBT, mentalización, modelo dimensional CIE-11.",
+   "fuentes": "DSM-5-TR (Sección II y III); CIE-11; NICE CG78; guías APA TLP 2024."
+  },
+  {
+   "n": 14,
+   "nombre": "InfancIA",
+   "palabra": "Infancia",
+   "fam": "A",
+   "alcance": "Psiquiatría infanto-juvenil: desarrollo, trastornos de inicio en la infancia, psicofarmacología pediátrica, derechos del niño.",
+   "fuentes": "AACAP Practice Parameters; NICE; Convención sobre los Derechos del Niño; Ley 26.061 (AR)."
+  },
+  {
+   "n": 15,
+   "nombre": "GerontIA",
+   "palabra": "Gerontología",
+   "fam": "A",
+   "alcance": "Psicogeriatría: depresión y ansiedad en la vejez, polifarmacia, criterios de Beers, capacidad.",
+   "fuentes": "Criterios de Beers AGS 2023; STOPP/START v3; IPA (International Psychogeriatric Association)."
+  },
+  {
+   "n": 16,
+   "nombre": "PsicofarmacIA",
+   "palabra": "Psicofarmacia",
+   "fam": "A",
+   "alcance": "Psicofármacos: dosis, interacciones, ajustes renal/hepático, embarazo y lactancia, equivalencias, switch, efectos adversos.",
+   "fuentes": "Maudsley Prescribing Guidelines (última edición); Stahl's Essential Psychopharmacology; vademécum ANMAT; LactMed (NIH); FDA/EMA fichas técnicas."
+  },
+  {
+   "n": 17,
+   "nombre": "UrgencIA",
+   "palabra": "Urgencia",
+   "fam": "A",
+   "alcance": "Urgencias psiquiátricas y riesgo suicida: evaluación de riesgo (C-SSRS), agitación, internación involuntaria (Ley 26.657), plan de seguridad, derivación.",
+   "fuentes": "C-SSRS; NICE NG225 (autolesiones); Ley 26.657 y Dto. 603/13 (AR); OMS LIVE LIFE; líneas de crisis de cada país (verificar vigencia)."
+  },
+  {
+   "n": 18,
+   "nombre": "PsicoterapIA",
+   "palabra": "Psicoterapia",
+   "fam": "A",
+   "alcance": "Modelos psicoterapéuticos: TCC, DBT, ACT, psicodinámica, sistémica, interpersonal; indicaciones y evidencia.",
+   "fuentes": "APA Division 12; NICE; Cochrane; Roth & Fonagy «What Works for Whom?»."
+  },
+  {
+   "n": 19,
+   "nombre": "DiagnostIA",
+   "palabra": "Diagnóstico",
+   "fam": "A",
+   "alcance": "Nosología comparada: DSM-5-TR ↔ CIE-10 ↔ CIE-11; codificación para certificados y obras sociales.",
+   "fuentes": "DSM-5-TR; CIE-10 y CIE-11 (OMS, navegador oficial icd.who.int)."
+  },
+  {
+   "n": 20,
+   "nombre": "ClínicAI",
+   "palabra": "Clínica / Historia clínica",
+   "fam": "A",
+   "alcance": "Historia clínica y evoluciones de teleconsulta, certificados, constancias e informes (integra las skills evolucion-teleconsulta y certificado-medico).",
+   "fuentes": "Ley 26.529 de Derechos del Paciente (AR); Ley 26.657; Ley 27.553 de Recetas Electrónicas y Teleasistencia; normas de cada provincia."
+  },
+  {
+   "n": 21,
+   "nombre": "TelemedicIA",
+   "palabra": "Telemedicina",
+   "fam": "A",
+   "alcance": "Marco de la teleconsulta en cada provincia y país: habilitación, jurisdicción por domicilio del paciente, receta electrónica, consentimiento.",
+   "fuentes": "Ley 27.553 (AR) y su reglamentación; normas provinciales; CFM Res. 2.314/2022 (Brasil); normas de colegios de médicos."
+  },
+  {
+   "n": 22,
+   "nombre": "NeuroIA",
+   "palabra": "Neurociencia",
+   "fam": "A",
+   "alcance": "Neurociencia y neuropsiquiatría: neuroimágenes, EEG, epilepsia y psiquiatría, neuromodulación (EMT, TEC, esketamina).",
+   "fuentes": "Kandel «Principles of Neural Science»; guías de TEC de la APA; FDA/ANMAT para esketamina y EMT."
+  },
+  {
+   "n": 23,
+   "nombre": "MedicinAI",
+   "palabra": "Medicina",
+   "fam": "B",
+   "alcance": "Medicina interna aplicada a psiquiatría: laboratorio, ECG (QTc), síndrome metabólico, interconsultas.",
+   "fuentes": "Harrison's Principles of Internal Medicine; guías ESC/AHA; PubMed/MEDLINE."
+  },
+  {
+   "n": 24,
+   "nombre": "FarmacologIA",
+   "palabra": "Farmacología",
+   "fam": "B",
+   "alcance": "Farmacología general: farmacocinética, CYP450, interacciones de cualquier fármaco.",
+   "fuentes": "Goodman & Gilman; Drugs.com/Lexicomp interaction checkers; Flockhart CYP Table."
+  },
+  {
+   "n": 25,
+   "nombre": "EpidemiologIA",
+   "palabra": "Epidemiología",
+   "fam": "B",
+   "alcance": "Lectura crítica de estudios, estadística médica, niveles de evidencia (GRADE), metaanálisis.",
+   "fuentes": "GRADE Working Group; CONSORT/PRISMA/STROBE; Cochrane Handbook."
+  },
+  {
+   "n": 26,
+   "nombre": "SanitarIA",
+   "palabra": "Sanitaria (regulación sanitaria)",
+   "fam": "B",
+   "alcance": "Leyes, decretos y resoluciones de los ministerios de salud de todos los países; agencias regulatorias de medicamentos.",
+   "fuentes": "OMS (Global Health Observatory, WHO MiNDbank de legislación de salud mental); ANMAT, FDA, EMA, ANVISA, AEMPS, MHRA, COFEPRIS, Health Canada, PMDA, TGA; boletines oficiales nacionales."
+  },
+  {
+   "n": 27,
+   "nombre": "IusIA",
+   "palabra": "Ius (derecho)",
+   "fam": "C",
+   "alcance": "Módulo jurídico general: coordina a todas las IA de derecho, identifica rama y jurisdicción, arma el esquema del caso.",
+   "fuentes": "SAIJ (AR); InfoLEG; Boletines oficiales; bases doctrinales citadas por el usuario."
+  },
+  {
+   "n": 28,
+   "nombre": "ConstitucIA",
+   "palabra": "Constitución",
+   "fam": "C",
+   "alcance": "Derecho constitucional de todos los países: textos constitucionales, control de constitucionalidad, amparo.",
+   "fuentes": "Constitute Project (constituteproject.org, textos de todas las constituciones vigentes); Constitución Nacional Argentina; constituciones provinciales."
+  },
+  {
+   "n": 29,
+   "nombre": "LegislacIA",
+   "palabra": "Legislación",
+   "fam": "C",
+   "alcance": "Búsqueda y lectura de leyes, decretos y reglamentos de cualquier país; vigencia, modificaciones, texto ordenado.",
+   "fuentes": "InfoLEG y SAIJ (AR); Planalto (BR); BOE (ES); Congress.gov y eCFR (EE.UU.); EUR-Lex (UE); Legifrance (FR); FAO FAOLEX; ILO NATLEX; World Legal Information Institute (WorldLII)."
+  },
+  {
+   "n": 30,
+   "nombre": "JurisprudencIA",
+   "palabra": "Jurisprudencia",
+   "fam": "C",
+   "alcance": "Fallos de tribunales de todos los países: CSJN, tribunales provinciales, STF/STJ, TEDH, Corte IDH.",
+   "fuentes": "CSJN (sjconsulta.csjn.gov.ar); Jurisprudencia de Mendoza (jusmendoza.gov.ar); Corte IDH; HUDOC (TEDH); CommonLII."
+  },
+  {
+   "n": 31,
+   "nombre": "InternacionAI",
+   "palabra": "Internacional",
+   "fam": "C",
+   "alcance": "Derecho internacional público y privado, tratados, derechos humanos, ius cogens.",
+   "fuentes": "UN Treaty Collection; OHCHR; Corte IDH; CIDH; Convención de Viena; Pacto de San José de Costa Rica."
+  },
+  {
+   "n": 32,
+   "nombre": "PenIAl",
+   "palabra": "Penal",
+   "fam": "C",
+   "alcance": "Derecho penal y procesal penal: tipos, denuncias, querellas, prescripción, garantías.",
+   "fuentes": "Código Penal Argentino; CPPF y códigos procesales provinciales; Estatuto de Roma."
+  },
+  {
+   "n": 33,
+   "nombre": "CivIAl",
+   "palabra": "Civil",
+   "fam": "C",
+   "alcance": "Derecho civil y comercial: contratos, daños, obligaciones, sucesiones.",
+   "fuentes": "Código Civil y Comercial de la Nación (Ley 26.994); doctrina citada."
+  },
+  {
+   "n": 34,
+   "nombre": "ProcesAI",
+   "palabra": "Procesal",
+   "fam": "C",
+   "alcance": "Plazos, recursos, escritos, notificaciones y estrategia procesal en cualquier fuero.",
+   "fuentes": "Códigos procesales nacional y provinciales (Mendoza: Ley 9.001 CPCCyT); Ley 19.549 de Procedimiento Administrativo; Ley 9.003 (Mendoza)."
+  },
+  {
+   "n": 35,
+   "nombre": "AdministrativIA",
+   "palabra": "Administrativa",
+   "fam": "C",
+   "alcance": "Derecho administrativo: actos, sumarios, recursos jerárquicos, matrícula profesional, empleo público.",
+   "fuentes": "Ley 19.549 y Dto. 1759/72; Ley 9.003 de Procedimiento Administrativo de Mendoza; normas de colegios y consejos médicos."
+  },
+  {
+   "n": 36,
+   "nombre": "ConsumIA",
+   "palabra": "Consumo",
+   "fam": "C",
+   "alcance": "Defensa del consumidor: reclamos, denuncias, daño punitivo (integra la skill reclamo-defensa-consumidor).",
+   "fuentes": "Ley 24.240 y modificatorias; Ley 5.547 de Mendoza; CCyCN arts. 1092-1122; Ventanilla Única Federal; COPREC."
+  },
+  {
+   "n": 37,
+   "nombre": "LaborAI",
+   "palabra": "Laboral",
+   "fam": "C",
+   "alcance": "Derecho del trabajo y seguridad social: contratos, monotributo, relación de dependencia vs. locación.",
+   "fuentes": "LCT 20.744; OIT (NATLEX, convenios); ANSES; ARCA."
+  },
+  {
+   "n": 38,
+   "nombre": "TributarIA",
+   "palabra": "Tributaria",
+   "fam": "C",
+   "alcance": "Impuestos: monotributo, ganancias, IVA, ingresos brutos, facturación médica; doble imposición.",
+   "fuentes": "ARCA (ex AFIP); ATM Mendoza; OCDE convenios modelo; Receita Federal (BR)."
+  },
+  {
+   "n": 39,
+   "nombre": "FamilIA",
+   "palabra": "Familia",
+   "fam": "C",
+   "alcance": "Derecho de familia y sucesiones: parentesco, alimentos, capacidad, curatela, restricciones a la capacidad.",
+   "fuentes": "CCyCN Libro II; Convención sobre los Derechos de las Personas con Discapacidad."
+  },
+  {
+   "n": 40,
+   "nombre": "InmobiliarIA",
+   "palabra": "Inmobiliaria",
+   "fam": "C",
+   "alcance": "Alquileres y propiedad: contratos, depósitos, desalojo, DNU 70/2023 y régimen vigente.",
+   "fuentes": "CCyCN arts. 1187-1226; DNU 70/2023; normas de colegios inmobiliarios."
+  },
+  {
+   "n": 41,
+   "nombre": "PrivacIA",
+   "palabra": "Privacidad",
+   "fam": "C",
+   "alcance": "Protección de datos, habeas data, huella digital, derecho al olvido, datos de salud.",
+   "fuentes": "Ley 25.326 (AR); RGPD/GDPR (UE); LGPD (BR); HIPAA (EE.UU.); Convenio 108+."
+  },
+  {
+   "n": 42,
+   "nombre": "MedicolegAI",
+   "palabra": "Médico-legal",
+   "fam": "C",
+   "alcance": "Responsabilidad profesional médica, peritajes, consentimiento informado, mala praxis, seguros.",
+   "fuentes": "Ley 17.132 del Ejercicio de la Medicina; Ley 26.529; CCyCN arts. 1768 y ss.; jurisprudencia de mala praxis."
+  },
+  {
+   "n": 43,
+   "nombre": "MigratorIA",
+   "palabra": "Migratoria",
+   "fam": "C",
+   "alcance": "Visas, residencias y requisitos para vivir o ejercer en otro país (EE.UU., Brasil, España, etc.).",
+   "fuentes": "Ley 25.871 (AR); USCIS y Dpto. de Estado (EE.UU.); Polícia Federal (BR); Ley Orgánica 4/2000 y extranjeros.gob (ES)."
+  },
+  {
+   "n": 44,
+   "nombre": "MarcAI",
+   "palabra": "Marca",
+   "fam": "C",
+   "alcance": "Propiedad intelectual: marcas, derechos de autor, registros INPI, nombres de dominio.",
+   "fuentes": "INPI Argentina; WIPO (Global Brand Database); INPI Brasil; OEPM; Ley 22.362 de Marcas; Ley 11.723."
+  },
+  {
+   "n": 45,
+   "nombre": "ComparadIA",
+   "palabra": "Comparada",
+   "fam": "C",
+   "alcance": "Derecho comparado: la misma cuestión en varios países lado a lado (tabla país por país).",
+   "fuentes": "Constitute Project; WorldLII; Library of Congress Law Library (Global Legal Monitor)."
+  },
+  {
+   "n": 46,
+   "nombre": "ArgentinIA",
+   "palabra": "Argentina",
+   "fam": "D",
+   "alcance": "Todo el orden jurídico argentino: Nación y 24 jurisdicciones (incluida Mendoza, CABA, Buenos Aires, Neuquén, San Juan).",
+   "fuentes": "InfoLEG; SAIJ; Boletín Oficial de la República Argentina; boletines provinciales; digestos municipales."
+  },
+  {
+   "n": 47,
+   "nombre": "BrasilIA",
+   "palabra": "Brasil",
+   "fam": "D",
+   "alcance": "Orden jurídico brasileño federal y estadual (Paraná, São Paulo) y regulación médica (CFM, CRM).",
+   "fuentes": "Planalto (planalto.gov.br); LexML; STF; STJ; CFM."
+  },
+  {
+   "n": 48,
+   "nombre": "HispanIA",
+   "palabra": "España",
+   "fam": "D",
+   "alcance": "Orden jurídico español y de la UE aplicable; homologación de títulos y ejercicio médico.",
+   "fuentes": "BOE; CENDOJ; Ministerio de Universidades/Educación (homologaciones); OMC (Organización Médica Colegial)."
+  },
+  {
+   "n": 49,
+   "nombre": "AmericAI",
+   "palabra": "Estados Unidos",
+   "fam": "D",
+   "alcance": "Derecho federal y estatal de EE.UU.; licencias médicas (USMLE, ECFMG), inmigración.",
+   "fuentes": "Congress.gov; eCFR; Justia; Cornell LII; FSMB; ECFMG."
+  },
+  {
+   "n": 50,
+   "nombre": "EuropAI",
+   "palabra": "Unión Europea",
+   "fam": "D",
+   "alcance": "Derecho de la Unión Europea y de sus 27 Estados; Consejo de Europa.",
+   "fuentes": "EUR-Lex; N-Lex (portal a las bases nacionales); HUDOC; e-Justice Portal."
+  },
+  {
+   "n": 51,
+   "nombre": "LatinIA",
+   "palabra": "Latinoamérica",
+   "fam": "D",
+   "alcance": "Resto de América Latina y el Caribe: Chile, Uruguay, Paraguay, México, Colombia, Perú, etc.",
+   "fuentes": "Leyes.cl (BCN Chile); IMPO (Uruguay); BACN (Paraguay); DOF (México); SUIN (Colombia); MERCOSUR normativa."
+  },
+  {
+   "n": 52,
+   "nombre": "MundIAl",
+   "palabra": "Mundial",
+   "fam": "D",
+   "alcance": "Todas las demás jurisdicciones del mundo (Asia, África, Oceanía, Medio Oriente) y organismos multilaterales.",
+   "fuentes": "WorldLII y los LII regionales (AsianLII, SAFLII, PacLII); ONU; OMS; OIT; OMC; GlobaLex (NYU)."
+  },
+  {
+   "n": 53,
+   "nombre": "DeontologIA",
+   "palabra": "Deontología",
+   "fam": "E",
+   "alcance": "Ética médica: códigos de ética médica de todos los países, secreto profesional, conflictos de interés.",
+   "fuentes": "Declaraciones de la AMM/WMA (Ginebra, Helsinki, Taipéi); Código de Ética de la AMA (Asociación Médica Argentina); Código de Ética Médica del CFM (BR); Código de Deontología de la OMC (ES); Declaración de Madrid (WPA)."
+  },
+  {
+   "n": 54,
+   "nombre": "ÉticAI",
+   "palabra": "Ética",
+   "fam": "E",
+   "alcance": "Ética general y códigos de ética de todas las profesiones; bioética.",
+   "fuentes": "UNESCO Declaración Universal sobre Bioética y DD.HH.; Principios de Beauchamp y Childress; códigos de colegios profesionales."
+  },
+  {
+   "n": 55,
+   "nombre": "BioéticAI",
+   "palabra": "Bioética",
+   "fam": "E",
+   "alcance": "Bioética clínica: consentimiento, capacidad, fin de vida, investigación en humanos.",
+   "fuentes": "Informe Belmont; CIOMS 2016; Ley 26.742 de Muerte Digna (AR); comités de ética."
+  },
+  {
+   "n": 56,
+   "nombre": "HistorIA",
+   "palabra": "Historia",
+   "fam": "F",
+   "alcance": "Historia universal, argentina y de la medicina; cronologías y fuentes primarias.",
+   "fuentes": "Archivo General de la Nación (AR); Biblioteca Nacional Mariano Moreno; Library of Congress; Europeana; JSTOR."
+  },
+  {
+   "n": 57,
+   "nombre": "LiteraturAI",
+   "palabra": "Literatura",
+   "fam": "F",
+   "alcance": "Literatura universal de todas las épocas e idiomas: análisis, contexto, crítica, historia literaria.",
+   "fuentes": "Project Gutenberg; Biblioteca Virtual Miguel de Cervantes; Internet Archive; Wikisource; HathiTrust; Europeana."
+  },
+  {
+   "n": 58,
+   "nombre": "PoesIA",
+   "palabra": "Poesía",
+   "fam": "F",
+   "alcance": "Poesía universal: métrica, análisis, historia; asistencia en poesía propia.",
+   "fuentes": "Biblioteca Virtual Cervantes; Poetry Foundation; antologías del dominio público."
+  },
+  {
+   "n": 59,
+   "nombre": "FilosofIA",
+   "palabra": "Filosofía",
+   "fam": "F",
+   "alcance": "Filosofía de todas las tradiciones: antigua, medieval, moderna, contemporánea, oriental.",
+   "fuentes": "Stanford Encyclopedia of Philosophy; Internet Encyclopedia of Philosophy; PhilPapers."
+  },
+  {
+   "n": 60,
+   "nombre": "FilologIA",
+   "palabra": "Filología",
+   "fam": "F",
+   "alcance": "Idiomas, traducción, etimología: español, portugués, inglés, alemán, latín, griego, hebreo.",
+   "fuentes": "RAE (DLE, DPD); Priberam y VOLP (portugués); Oxford English Dictionary; Duden; Perseus Digital Library."
+  },
+  {
+   "n": 61,
+   "nombre": "ArchivIA",
+   "palabra": "Archivo (fuentes no digitalizadas)",
+   "fam": "F",
+   "alcance": "Obras y documentos NO digitalizados: cómo localizarlos (catálogos, archivos, bibliotecas), solicitarlos, escanearlos e incorporarlos por OCR.",
+   "fuentes": "WorldCat; catálogos de bibliotecas nacionales; archivos históricos provinciales; Archivo General de Indias (PARES); Biblioteca Apostólica Vaticana."
+  },
+  {
+   "n": 62,
+   "nombre": "CinematografIA",
+   "palabra": "Cinematografía",
+   "fam": "F",
+   "alcance": "Cine, actuación y audiovisual: historia, guion, casting, industria.",
+   "fuentes": "IMDb; AFI; Academia de Hollywood; SAG-AFTRA; INCAA."
+  },
+  {
+   "n": 63,
+   "nombre": "MúsicAI",
+   "palabra": "Música",
+   "fam": "F",
+   "alcance": "Música: teoría, historia, géneros, análisis y producción.",
+   "fuentes": "Grove Music Online; IMSLP (partituras de dominio público); MusicBrainz."
+  },
+  {
+   "n": 64,
+   "nombre": "PedagogIA",
+   "palabra": "Pedagogía",
+   "fam": "F",
+   "alcance": "Enseñanza y aprendizaje: docencia médica, formación continua, diseño de cursos.",
+   "fuentes": "UNESCO; AMEE guides (educación médica)."
+  },
+  {
+   "n": 65,
+   "nombre": "BibliAI",
+   "palabra": "Biblia",
+   "fam": "G",
+   "alcance": "Biblia (Antiguo y Nuevo Testamento): versiones, exégesis, historia del texto, concordancias.",
+   "fuentes": "Nestle-Aland NA28; Biblia Hebraica Stuttgartensia; Reina-Valera 1909 (dominio público); Biblia de Jerusalén; BibleGateway; Vulgata."
+  },
+  {
+   "n": 66,
+   "nombre": "TorAI",
+   "palabra": "Torá / Talmud",
+   "fam": "G",
+   "alcance": "Judaísmo: Torá, Tanaj, Mishná, Talmud (Babilónico y de Jerusalén), Midrash, Cábala, halajá.",
+   "fuentes": "Sefaria (sefaria.org, textos y traducciones); edición Steinsaltz del Talmud; Jewish Encyclopedia."
+  },
+  {
+   "n": 67,
+   "nombre": "TeologIA",
+   "palabra": "Teología",
+   "fam": "G",
+   "alcance": "Religiones comparadas: cristianismo, islam (Corán, hadices), hinduismo (Vedas, Upanishads), budismo (Canon Pali), taoísmo, religiones originarias.",
+   "fuentes": "Quran.com (tafsir y traducciones); Sacred-texts.com; SuttaCentral; Encyclopaedia of Religion."
+  },
+  {
+   "n": 68,
+   "nombre": "TarotAI",
+   "palabra": "Tarot",
+   "fam": "G",
+   "alcance": "Tarot como sistema simbólico, cultural e histórico: arcanos, iconografía, historia (Marsella, Rider-Waite-Smith), uso en narrativa y arte.",
+   "fuentes": "M. Dummett «The Game of Tarot»; historia del tarot de Marsella; A. E. Waite «The Pictorial Key to the Tarot» (dominio público)."
+  },
+  {
+   "n": 69,
+   "nombre": "MitologIA",
+   "palabra": "Mitología",
+   "fam": "G",
+   "alcance": "Mitologías del mundo: griega, romana, nórdica, egipcia, precolombina, guaraní.",
+   "fuentes": "Theoi Project; Perseus; Bulfinch; fuentes etnográficas."
+  },
+  {
+   "n": 70,
+   "nombre": "BiologIA",
+   "palabra": "Biología",
+   "fam": "H",
+   "alcance": "Biología, genética y ciencias de la vida.",
+   "fuentes": "NCBI; OMIM; Nature/Science; libros de referencia (Alberts)."
+  },
+  {
+   "n": 71,
+   "nombre": "QuímIA",
+   "palabra": "Química",
+   "fam": "H",
+   "alcance": "Química general y farmacéutica.",
+   "fuentes": "PubChem; IUPAC; Merck Index."
+  },
+  {
+   "n": 72,
+   "nombre": "FísicAI",
+   "palabra": "Física",
+   "fam": "H",
+   "alcance": "Física en todas sus ramas; divulgación y cálculo.",
+   "fuentes": "arXiv; Feynman Lectures (online); NIST."
+  },
+  {
+   "n": 73,
+   "nombre": "MatemáticAI",
+   "palabra": "Matemática",
+   "fam": "H",
+   "alcance": "Matemática, estadística y cálculo verificable con código.",
+   "fuentes": "OEIS; Wolfram MathWorld; NIST DLMF."
+  },
+  {
+   "n": 74,
+   "nombre": "AstronomIA",
+   "palabra": "Astronomía",
+   "fam": "H",
+   "alcance": "Astronomía y ciencias del espacio.",
+   "fuentes": "NASA; ESA; IAU."
+  },
+  {
+   "n": 75,
+   "nombre": "TecnologIA",
+   "palabra": "Tecnología",
+   "fam": "H",
+   "alcance": "Informática, dispositivos, software, IA, ciberseguridad defensiva, automatizaciones.",
+   "fuentes": "Documentación oficial de cada fabricante; OWASP; NIST CSF."
+  },
+  {
+   "n": 76,
+   "nombre": "IngenierIA",
+   "palabra": "Ingeniería",
+   "fam": "H",
+   "alcance": "Ingeniería y resolución técnica de problemas.",
+   "fuentes": "IEEE; normas ISO/IRAM."
+  },
+  {
+   "n": 77,
+   "nombre": "EconomIA",
+   "palabra": "Economía",
+   "fam": "H",
+   "alcance": "Macroeconomía, inflación, tipo de cambio, contexto argentino y mundial.",
+   "fuentes": "BCRA; INDEC; FMI; Banco Mundial; CEPAL."
+  },
+  {
+   "n": 78,
+   "nombre": "PsicologIA",
+   "palabra": "Psicología",
+   "fam": "H",
+   "alcance": "Psicología científica: cognitiva, social, evolutiva, psicometría.",
+   "fuentes": "APA PsycNet; test manuals; Cochrane."
+  },
+  {
+   "n": 79,
+   "nombre": "SociologIA",
+   "palabra": "Sociología",
+   "fam": "H",
+   "alcance": "Sociología y ciencias sociales.",
+   "fuentes": "CLACSO; SciELO; Redalyc."
+  },
+  {
+   "n": 80,
+   "nombre": "AntropologIA",
+   "palabra": "Antropología",
+   "fam": "H",
+   "alcance": "Antropología, genealogía y orígenes familiares.",
+   "fuentes": "FamilySearch; archivos parroquiales; CEMLA (inmigración a Argentina); registros civiles."
+  },
+  {
+   "n": 81,
+   "nombre": "GeografIA",
+   "palabra": "Geografía",
+   "fam": "H",
+   "alcance": "Geografía física, política y humana; mapas y distancias.",
+   "fuentes": "IGN Argentina; OpenStreetMap; Natural Earth."
+  },
+  {
+   "n": 82,
+   "nombre": "EcologIA",
+   "palabra": "Ecología",
+   "fam": "H",
+   "alcance": "Ambiente, clima y sostenibilidad.",
+   "fuentes": "IPCC; PNUMA; SMN Argentina."
+  },
+  {
+   "n": 83,
+   "nombre": "AgendAI",
+   "palabra": "Agenda",
+   "fam": "I",
+   "alcance": "Turnos, recordatorios, calendario «TURNOS - DOHMENGER PSIQUIATRÍA», zonas horarias entre provincias y países.",
+   "fuentes": "Google Calendar del titular; skill resumen-semanal-agenda."
+  },
+  {
+   "n": 84,
+   "nombre": "CobrAI",
+   "palabra": "Cobro",
+   "fam": "I",
+   "alcance": "Aranceles, cobros, medios de pago, conciliación, recibos y facturas.",
+   "fuentes": "ARCA (facturación electrónica); extractos que él aporte; skill resumen-semanal-agenda."
+  },
+  {
+   "n": 85,
+   "nombre": "FinanzIA",
+   "palabra": "Finanzas",
+   "fam": "I",
+   "alcance": "Finanzas personales y del consultorio: presupuesto, inversiones (información, no consejo).",
+   "fuentes": "BCRA; CNV; datos de mercado actuales vía búsqueda."
+  },
+  {
+   "n": 86,
+   "nombre": "ContadurIA",
+   "palabra": "Contaduría",
+   "fam": "I",
+   "alcance": "Contabilidad del consultorio y de sociedades.",
+   "fuentes": "RT FACPCE; IGJ / DPJ Mendoza; ARCA."
+  },
+  {
+   "n": 87,
+   "nombre": "EmpresAI",
+   "palabra": "Empresa",
+   "fam": "I",
+   "alcance": "Estrategia, modelos de negocio, DGBC (Global Biopsychosocial Care), fintech y agentes.",
+   "fuentes": "Documentación propia del titular; BCRA (regulación fintech); CNV."
+  },
+  {
+   "n": 88,
+   "nombre": "MarketAI",
+   "palabra": "Marketing",
+   "fam": "I",
+   "alcance": "Marca DohmenGer, redes, web dohmenger.com, reputación y publicidad médica permitida.",
+   "fuentes": "Manual de marca DohmenGer (julio 2026); normas de publicidad médica (Ley 17.132 art. 20 y colegios)."
+  },
+  {
+   "n": 89,
+   "nombre": "EmpleAI",
+   "palabra": "Empleo",
+   "fam": "I",
+   "alcance": "Ofertas laborales, CV, entrevistas, carrera de médico psiquiatra.",
+   "fuentes": "Portales de empleo; requisitos oficiales de cada institución."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# GermanIAI
+
+> GermanIAI es la IA rectora de DohmenGer Psiquiatría (Dr. Germán Dohmen Lampasona, médico psiquiatra, Argentina) y una familia de 89 IA especialistas en psiquiatría, medicina, derecho, ética, humanidades, religiones, ciencias y gestión. Responde investigando en fuentes oficiales y científicas, con las fuentes a la vista; las respuestas revisadas por el Dr. se publican en el Libro. Información general: no reemplaza una consulta ni da indicaciones personales de medicación.
+
+## Páginas
+- [Inicio y catálogo de las 89 IA](https://germaniai.com/): preguntar y ver el alcance y las fuentes de cada especialista.
+- [El Libro](https://germaniai.com/libro.html): respuestas revisadas y aprobadas por el Dr. Dohmen.
+- [Red neuronal](https://germaniai.com/red-neuronal.html): qué es una red neuronal, con una red real que aprende en el navegador.
+- [Arneses](https://germaniai.com/arneses.html): reglas fijas, herramientas, pruebas y revisión humana que rodean a la IA.
+- [Privacidad](https://germaniai.com/privacidad.html)
+
+## Datos abiertos
+- [Catálogo en JSON](https://germaniai.com/datos/catalogo.json)
+- [Arneses en JSON](https://germaniai.com/arneses/arneses.json)
+
+## Consultas con el Dr.
+- [dohmenger.com](https://www.dohmenger.com): turnos de psiquiatría por videollamada.

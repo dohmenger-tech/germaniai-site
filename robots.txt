@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /panel.html
+Disallow: /cuenta.html
+Sitemap: https://germaniai.com/sitemap.xml

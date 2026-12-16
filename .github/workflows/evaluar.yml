@@ -1,0 +1,18 @@
+name: Evaluar enrutador
+# Arnés de pruebas: en cada cambio y cada lunes mide la red neuronal contra preguntas que nunca vio.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 12 * * 1'
+permissions:
+  contents: read
+jobs:
+  evaluar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node herramientas/evaluar-enrutador.js
