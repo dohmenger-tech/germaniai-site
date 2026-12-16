@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Qué es un arnés de IA y cuáles usa GermanIAI: reglas fijas, herramientas, memoria, pruebas automáticas, revisión humana y automejora.">
+<link rel="canonical" href="https://germaniai.com/arneses.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E7A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23FFC24B' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<title>Arneses de GermanIAI · qué rodea a la IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0}
+:root{--bg:#FBF6EF;--surface:#FFFFFF;--ink:#16323D;--muted:#5B6E75;--line:#E6DDD0;--azul:#1B5E7A;--verde:#2E9C7C;--coral:#E8603F;--amar:#FFC24B;--chip:#EFE7DA;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1E24;--surface:#162A32;--ink:#EAF2F3;--muted:#9DB2B8;--line:#27414B;--azul:#6FB8D6;--verde:#5FD0AE;--coral:#FF8E70;--chip:#1E3640;color-scheme:dark}}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:var(--azul);margin:0}
+h1{font-size:clamp(28px,5.5vw,42px)}h1 b{color:var(--coral);font-weight:600}h2{font-size:22px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.nav a{color:var(--azul);font-weight:700;text-decoration:none}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+textarea{font:inherit;font-size:16px;width:100%;min-height:70px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 18px;background:var(--azul);color:var(--bg);cursor:pointer}button.sec{background:var(--chip);color:var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 48px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--verde)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ok{color:var(--verde);font-weight:700}.crisis{background:#FDE7E1;color:#7A1F0C;border-radius:10px;padding:10px 12px}
+pre{white-space:pre-wrap;font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><a href="./">GermanIAI</a><a href="red-neuronal.html">Red neuronal</a><a href="arneses.html">Arneses</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></nav>
+<header style="display:grid;gap:8px"><h1>Los <b>arneses</b> de GermanIAI</h1>
+<p class="muted" style="margin:0;max-width:66ch">Un modelo de IA, solo, es un motor suelto. El <strong>arnés</strong> es todo lo que lo rodea para que haga un trabajo concreto de forma útil, segura y medible.</p></header>
+<section class="box"><h2>Las 7 piezas de un arnés</h2>
+<table><tr><th>Pieza</th><th>Qué es</th><th>En GermanIAI</th></tr>
+<tr><td>Instrucciones</td><td>Qué tiene que hacer y cómo.</td><td>La Directiva GermanIAI y el alcance de cada IA.</td></tr>
+<tr><td>Herramientas</td><td>Lo que puede usar además de «pensar».</td><td>Búsqueda web, lectura de páginas, el Libro.</td></tr>
+<tr><td>Memoria</td><td>Lo que recuerda entre pasos o semanas.</td><td>La conversación y las reglas aprendidas aprobadas.</td></tr>
+<tr><td>Reglas fijas</td><td>Lo que ningún aprendizaje puede cambiar.</td><td>El núcleo: crisis primero, sin indicaciones personales, sin inventar.</td></tr>
+<tr><td>Pruebas</td><td>Preguntas con la respuesta esperada para medir.</td><td>El evaluador corre solo en cada cambio y cada lunes.</td></tr>
+<tr><td>Tareas programadas</td><td>Lo que corre solo cada tanto.</td><td>Automejora semanal, medición del enrutador.</td></tr>
+<tr><td>Humano en el circuito</td><td>Quién aprueba antes de que algo rija.</td><td>El Dr. aprueba el Libro y cada versión de las reglas.</td></tr></table></section>
+<section class="box"><h2>Núcleo fijo</h2><ul id="nucleo" style="margin:0;padding-left:20px"></ul></section>
+<section class="box"><h2>Arneses en uso y en preparación</h2><div id="lista" style="display:grid;gap:10px"></div></section>
+<footer class="muted" style="font-size:13px;border-top:1px solid var(--line);padding-top:12px">GermanIAI · un proyecto de DohmenGer Psiquiatría · Dr. Germán Dohmen Lampasona · <a href="https://www.dohmenger.com" style="color:var(--azul)">dohmenger.com</a> · Archivo fuente: <a href="arneses/arneses.json" style="color:var(--azul)">arneses.json</a></footer>
+</div>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('arneses/arneses.json').then(r=>r.json()).then(j=>{
+ document.getElementById('nucleo').innerHTML=j.nucleo_fijo.map(x=>'<li>'+esc(x)+'</li>').join('');
+ document.getElementById('lista').innerHTML=j.arneses.map(a=>'<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px"><strong style="color:var(--azul)">'+esc(a.nombre)+'</strong> <span class="muted" style="font-size:13px">· '+esc(a.estado)+'</span>'+
+  Object.entries(a).filter(([k])=>!['id','nombre','estado'].includes(k)).map(([k,v])=>'<div style="font-size:14px"><span class="muted">'+esc(k.replace('_',' '))+':</span> '+esc(Array.isArray(v)?v.join(' · '):v)+'</div>').join('')+'</div>').join('');
+});
+</script>
+</body>
+</html>

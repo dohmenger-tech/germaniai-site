@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Qué es una red neuronal, explicado simple, y una red real de GermanIAI que aprende en tu navegador a elegir qué IA especialista responde cada pregunta.">
+<link rel="canonical" href="https://germaniai.com/red-neuronal.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B5E7A'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23FFC24B' text-anchor='middle'%3EIA%3C/text%3E%3C/svg%3E">
+<title>Red neuronal GermanIAI · qué es y cómo aprende</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Qué es una red neuronal (con una red real de GermanIAI)","inLanguage":"es","learningResourceType":"Interactive","educationalLevel":"beginner","isAccessibleForFree":true,"author":{"@type":"Person","name":"Germán Dohmen Lampasona"},"publisher":{"@type":"Organization","name":"GermanIAI","url":"https://germaniai.com"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0}
+:root{--bg:#FBF6EF;--surface:#FFFFFF;--ink:#16323D;--muted:#5B6E75;--line:#E6DDD0;--azul:#1B5E7A;--verde:#2E9C7C;--coral:#E8603F;--amar:#FFC24B;--chip:#EFE7DA;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1E24;--surface:#162A32;--ink:#EAF2F3;--muted:#9DB2B8;--line:#27414B;--azul:#6FB8D6;--verde:#5FD0AE;--coral:#FF8E70;--chip:#1E3640;color-scheme:dark}}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:20px}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:var(--azul);margin:0}
+h1{font-size:clamp(28px,5.5vw,42px)}h1 b{color:var(--coral);font-weight:600}h2{font-size:22px}
+.nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.nav a{color:var(--azul);font-weight:700;text-decoration:none}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
+.muted{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+textarea{font:inherit;font-size:16px;width:100%;min-height:70px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 18px;background:var(--azul);color:var(--bg);cursor:pointer}button.sec{background:var(--chip);color:var(--ink)}
+.bar{display:grid;grid-template-columns:minmax(150px,1.3fr) 3fr 48px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--verde)}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:auto;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ok{color:var(--verde);font-weight:700}.crisis{background:#FDE7E1;color:#7A1F0C;border-radius:10px;padding:10px 12px}
+pre{white-space:pre-wrap;font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><a href="./">GermanIAI</a><a href="red-neuronal.html">Red neuronal</a><a href="arneses.html">Arneses</a><a href="libro.html">El libro</a><a href="estadisticas.html">Estadísticas</a><a href="privacidad.html">Privacidad</a></nav>
+<header style="display:grid;gap:8px">
+<h1>Qué es una <b>red neuronal</b></h1>
+<p class="muted" style="margin:0;max-width:66ch">Explicado simple, y con una red de verdad que aprende acá mismo, en tu navegador, a elegir qué IA especialista de GermanIAI tiene que responder cada pregunta.</p>
+</header>
+
+<section class="box">
+<h2>En una frase</h2>
+<p style="margin:0">Una red neuronal es un programa que <strong>aprende de ejemplos</strong>: en lugar de escribirle reglas a mano, se le muestran miles de casos con su respuesta correcta y ella va <strong>ajustando unos números internos (los «pesos»)</strong> hasta equivocarse lo menos posible.</p>
+<table>
+<tr><th>Pieza</th><th>Qué es</th><th>Parecido humano</th></tr>
+<tr><td>Neurona</td><td>Suma lo que recibe, cada cosa multiplicada por un peso, y decide cuánto «se enciende».</td><td>Una neurona que dispara o no según sus entradas.</td></tr>
+<tr><td>Peso</td><td>Un número que dice cuánto importa cada entrada. Aprender es cambiar pesos.</td><td>La fuerza de una sinapsis.</td></tr>
+<tr><td>Capas</td><td>Entrada → capas ocultas → salida. Cada capa transforma lo que le da la anterior.</td><td>Vías de procesamiento sucesivas.</td></tr>
+<tr><td>Error (pérdida)</td><td>Cuánto se equivocó la red frente a la respuesta correcta.</td><td>La sorpresa ante un resultado.</td></tr>
+<tr><td>Retropropagación</td><td>Se calcula cómo cambiar cada peso para bajar el error, desde la salida hacia atrás.</td><td>Aprender de un error.</td></tr>
+<tr><td>Época</td><td>Una pasada completa por todos los ejemplos.</td><td>Repasar todo el apunte una vez.</td></tr>
+</table>
+<p class="muted" style="margin:0">Los modelos grandes como Claude son redes del tipo «transformer» con cientos de miles de millones de pesos, entrenadas con enormes cantidades de texto. La de esta página tiene unos 66.000 pesos: es chica a propósito, para que se pueda ver cómo funciona y entrenar en segundos.</p>
+</section>
+
+<section class="box">
+<h2>La red de GermanIAI: «Enrutador» v1</h2>
+<p style="margin:0">Lee tu pregunta y estima a cuál de las 9 familias del catálogo le corresponde (psiquiatría, medicina, derecho, leyes de cada país, ética, humanidades, religiones, ciencias, práctica y negocio). Después elige, dentro de esa familia, la IA especialista más parecida.</p>
+<canvas id="dibujo" width="900" height="260" aria-label="Dibujo de la red: entradas, capa oculta y salidas"></canvas>
+<div class="row"><button id="entrenar">Entrenar de nuevo</button><span id="estado" class="muted">Cargando el catálogo…</span></div>
+<canvas id="curva" width="900" height="160" aria-label="Curva de error por época"></canvas>
+<p class="muted" style="margin:0;font-size:13px">Aprende solo con material público: el catálogo de las 89 IA (nombre, alcance y fuentes) y preguntas de ejemplo inventadas. Nunca con preguntas de pacientes ni datos personales. Todo corre en tu navegador: no se manda nada a ningún servidor.</p>
+</section>
+
+<section class="box">
+<h2>Probala</h2>
+<textarea id="q" placeholder="Ej.: ¿Qué dice la ley si me despiden sin causa?"></textarea>
+<div class="row"><button id="probar" disabled>¿Qué IA responde?</button><a href="./#preguntar" style="color:var(--azul);font-weight:700">Preguntarle de verdad a GermanIAI</a></div>
+<div id="salida" aria-live="polite"></div>
+</section>
+
+<section class="box">
+<h2>Qué es un arnés y por qué importa más que la red</h2>
+<p style="margin:0">Una red, sola, solo predice. Lo que la vuelve útil y segura es el <strong>arnés</strong>: todo lo que la rodea. Acá, por ejemplo, antes que la red corre una <strong>regla fija de crisis</strong> que ningún entrenamiento puede cambiar. Ver <a href="arneses.html" style="color:var(--azul)">los arneses de GermanIAI</a>.</p>
+</section>
+
+<footer class="muted" style="font-size:13px;border-top:1px solid var(--line);padding-top:12px">GermanIAI · un proyecto de DohmenGer Psiquiatría · Dr. Germán Dohmen Lampasona · <a href="https://www.dohmenger.com" style="color:var(--azul)">dohmenger.com</a> · Información general: no reemplaza una consulta.</footer>
+</div>
+<script src="red-neuronal.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let CAT=null,PREG=null,red=null;
+const col=()=>getComputedStyle(document.documentElement);
+function dibujar(ocultas,probs){
+ const c=$('dibujo'),x=c.getContext('2d'),W=c.width,H=c.height,cs=col();x.clearRect(0,0,W,H);
+ const capas=[12,16,9],X=[80,W/2,W-170];const pos=capas.map((n,i)=>Array.from({length:n},(_,j)=>[X[i],20+j*(H-40)/(n-1)]));
+ x.lineWidth=.6;for(let l=0;l<2;l++)for(const a of pos[l])for(const b of pos[l+1]){x.strokeStyle=cs.getPropertyValue('--line');x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();}
+ pos.forEach((p,l)=>p.forEach(([px,py],j)=>{let v=.15;if(l===1&&ocultas)v=Math.min(1,ocultas[j*2]/(Math.max(...ocultas)||1));if(l===2&&probs)v=probs[j];x.globalAlpha=.25+.75*v;x.fillStyle=l===2?cs.getPropertyValue('--coral'):cs.getPropertyValue('--azul');x.beginPath();x.arc(px,py,l===2?8:6,0,7);x.fill();x.globalAlpha=1;
+  if(l===2&&CAT){x.fillStyle=cs.getPropertyValue('--ink');x.font='12px Nunito';x.fillText(Object.keys(CAT.familias)[j]+' · '+Object.values(CAT.familias)[j].split(/[,:]/)[0].slice(0,20),px+14,py+4);}}));
+ x.fillStyle=cs.getPropertyValue('--muted');x.font='12px Nunito';x.fillText('palabras (2048)',20,H-4);x.fillText('capa oculta (32)',W/2-45,H-4);
+}
+function curva(){const c=$('curva'),x=c.getContext('2d'),W=c.width,H=c.height,cs=col();x.clearRect(0,0,W,H);const h=red.historial;if(!h.length)return;const m=Math.max(...h.map(e=>e.error));
+ x.strokeStyle=cs.getPropertyValue('--coral');x.lineWidth=2;x.beginPath();h.forEach((e,i)=>{const px=10+i*(W-20)/Math.max(1,h.length-1),py=H-10-(e.error/m)*(H-30);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+ x.fillStyle=cs.getPropertyValue('--muted');x.font='12px Nunito';x.fillText('error por época (baja = aprendió)',12,14);}
+async function entrenar(){
+ $('entrenar').disabled=true;$('probar').disabled=true;red=new RedGermanIAI.Red(Object.keys(CAT.familias),Date.now()%1000);
+ const ej=RedGermanIAI.ejemplos(CAT,PREG),datos=ej.map(e=>({v:RedGermanIAI.vectorizar(e.x),y:red.clases.indexOf(e.y)}));const E=40;
+ for(let e=0;e<E;e++){const r=red.epoca(datos,.15*(1-e/(E*1.5)),e+1);$('estado').textContent=`Época ${e+1}/${E} · error ${r.error.toFixed(3)} · acierto ${(r.acierto*100).toFixed(0)} % con ${ej.length} ejemplos`;curva();await new Promise(s=>setTimeout(s,0));}
+ $('estado').innerHTML+=' · <span class="ok">lista</span>';$('entrenar').disabled=false;$('probar').disabled=false;dibujar();
+}
+function probar(){
+ const q=$('q').value.trim(),o=$('salida');if(!q)return;
+ if(RedGermanIAI.esCrisis(q)){o.innerHTML='<div class="crisis"><strong>Si estás pensando en hacerte daño, no estás solo.</strong> Llamá ya al 911 o a la línea de prevención del suicidio 0800-999-0091 (gratis, todo el país). Esta regla va antes que la red y no depende de ningún entrenamiento.</div>';return;}
+ const r=red.predecir(q),F=CAT.familias,top=r.ranking[0],ia=RedGermanIAI.mejorIA(CAT,top.familia,q).ia;
+ dibujar(r.ocultas,Object.keys(F).map(k=>r.ranking.find(z=>z.familia===k).prob));
+ o.innerHTML=(top.prob<.45?'<p class="muted">La red duda: en ese caso GermanIAI consulta a varias especialistas.</p>':'')+
+ '<p style="margin:0 0 6px">Respondería <strong>'+(ia?ia.nombre:'GermanIAI')+'</strong> ('+F[top.familia]+').</p>'+
+ r.ranking.map(z=>`<div class="bar"><span>${z.familia} · ${F[z.familia]}</span><span><i style="width:${(z.prob*100).toFixed(1)}%"></i></span><span>${(z.prob*100).toFixed(0)} %</span></div>`).join('');
+}
+$('entrenar').onclick=entrenar;$('probar').onclick=probar;$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();probar();}});
+Promise.all([fetch('datos/catalogo.json').then(r=>r.json()),fetch('datos/preguntas-ejemplo.json').then(r=>r.json())]).then(([c,p])=>{CAT=c;PREG=p;dibujar();entrenar();}).catch(()=>{$('estado').textContent='No se pudo cargar el catálogo.';});
+</script>
+</body>
+</html>

@@ -31,3 +31,11 @@ Cada «No me sirvió» y cada respuesta bloqueada queda como falla. Cada 7 días
 **El chat v203** (`https://dohmenger.com/api/germaniai-com`, pedido #1) sigue instalado en el servidor de dohmenger.com, pero desde el pedido #2 la página usa el motor v204. `config.js` todavía apunta a v203; la página nueva no lo carga.
 
 Ninguna clave va en el código ni en este repositorio, que es público.
+
+## Red neuronal y arneses (16/12/2026)
+
+- `red-neuronal.html` + `red-neuronal.js`: red neuronal propia «Enrutador» v1 (2048 → 32 → 9) que aprende en el navegador a elegir la familia y la IA especialista de cada pregunta. Aprende solo con material público: `datos/catalogo.json` (sale de `index.html` con `herramientas/exportar-catalogo.py`) y `datos/preguntas-ejemplo.json` (inventadas).
+- `arneses.html` + `arneses/arneses.json`: los arneses de GermanIAI (núcleo fijo, enrutador, investigador, revisor, automejora, evaluador, curador de datos, difusión).
+- Pruebas: `node herramientas/evaluar-enrutador.js` (también corre solo en GitHub Actions en cada cambio y cada lunes). Mínimo 75 % en preguntas que la red nunca vio, y la regla de crisis siempre OK.
+- `datos/entrenamiento/README.md`: qué datos sí y cuáles nunca para entrenar la IA propia a futuro.
+- `sitemap.xml`, `llms.txt` y `robots.txt` con el sitemap, para buscadores y buscadores con IA.
